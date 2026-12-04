@@ -1,0 +1,34 @@
+{
+  "wallpapers-makkah": {
+    "level": 1,
+    "asset": "TLM_Wallpapers_Makkah.zip"
+  },
+  "map-makkah-610": {
+    "level": 1,
+    "asset": "Map_Makkah_610.pdf"
+  },
+  "codex-makkah": {
+    "level": 2,
+    "asset": "Codex_of_Makkah_Complete.pdf"
+  },
+  "tree-prophet": {
+    "level": 2,
+    "asset": "Family_Tree_Prophet.pdf"
+  },
+  "tree-quraysh": {
+    "level": 2,
+    "asset": "Family_Tree_Quraysh.pdf"
+  },
+  "poster-timeline": {
+    "level": 2,
+    "asset": "Poster_Seerah_Timeline.pdf"
+  },
+  "traveller-preview": {
+    "level": 3,
+    "asset": "The_Traveller_Preview.zip"
+  },
+  "codex-makkah-ar": {
+    "level": 2,
+    "asset": "Codex_of_Makkah_AR.pdf"
+  }
+}
