@@ -527,7 +527,7 @@ async function loadDevlogs() {
   let url = 'https://www.patreon.com/api/posts?' + new URLSearchParams({
     'filter[campaign_id]': String(process.env.PATREON_CAMPAIGN_ID || ''),
     'filter[contains_exclusive_posts]': 'true', 'filter[is_draft]': 'false', sort: '-published_at',
-    'fields[post]': 'title,published_at,url,teaser_text,content,image,is_public,current_user_can_view,post_type',
+    'fields[post]': 'title,published_at,url,teaser_text,content,image,is_public,current_user_can_view,min_cents_pledged_to_view,post_type',
     'page[count]': '20', 'json-api-version': '1.0',
   }).toString();
   for (let page = 0; page < 5 && url; page++) {
@@ -537,12 +537,16 @@ async function loadDevlogs() {
     for (const p of j.data || []) {
       const a = p.attributes || {};
       if (!a.title) continue;
-      const text = stripHtml(a.teaser_text || (a.is_public ? a.content : ''));
+      // Sans connexion, Patreon ne renvoie pas toujours is_public : une publication
+      // lisible par un visiteur anonyme (current_user_can_view) est publique.
+      const open = (a.is_public === true || a.current_user_can_view === true) ? true
+        : (a.current_user_can_view === false || Number(a.min_cents_pledged_to_view) > 0) ? false : null;
+      const text = stripHtml(a.teaser_text || (open ? a.content : ''));
       items.push({
         id: p.id, title: a.title, date: a.published_at, url: a.url,
         image: a.image?.large_url || a.image?.url || null,
         excerpt: text.length > 220 ? text.slice(0, 217).trimEnd() + '…' : text,
-        public: !!a.is_public,
+        public: open,
       });
     }
     url = j.links?.next || null;
