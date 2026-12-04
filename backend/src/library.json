@@ -30,5 +30,9 @@
   "codex-makkah-ar": {
     "level": 2,
     "asset": "Codex_of_Makkah_AR.pdf"
+  },
+  "hazwarah-premium": {
+    "level": 3,
+    "asset": "Suq_Al-Hazwarah_Premium_Expansion_Companion_Tier-1.pdf"
   }
 }

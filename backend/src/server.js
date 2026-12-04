@@ -511,4 +511,54 @@ app.post('/v1/library/link', auth, async (req, res) => {
   } catch (e) { console.error('Library link failed', e); res.status(503).json({ error: 'library_unavailable' }); }
 });
 
+// ---------------------------------------------------------------------------
+// Devlogs : les publications du Patreon, relues toutes les 30 minutes.
+// Utilise la page publique du créateur (aucune clé nécessaire). Le contenu
+// réservé aux membres reste sur Patreon : on ne montre que titre, date, image
+// et accroche, avec le lien vers la publication.
+// ---------------------------------------------------------------------------
+let devlogCache = { at: 0, items: [] };
+function stripHtml(html) {
+  return String(html || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+}
+async function loadDevlogs() {
+  if (devlogCache.items.length && Date.now() - devlogCache.at < 30 * 60_000) return devlogCache.items;
+  const items = [];
+  let url = 'https://www.patreon.com/api/posts?' + new URLSearchParams({
+    'filter[campaign_id]': String(process.env.PATREON_CAMPAIGN_ID || ''),
+    'filter[contains_exclusive_posts]': 'true', 'filter[is_draft]': 'false', sort: '-published_at',
+    'fields[post]': 'title,published_at,url,teaser_text,content,image,is_public,current_user_can_view,post_type',
+    'page[count]': '20', 'json-api-version': '1.0',
+  }).toString();
+  for (let page = 0; page < 5 && url; page++) {
+    const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (The Last Message site)', Accept: 'application/vnd.api+json' } });
+    if (!r.ok) throw new Error(`Patreon posts ${r.status}`);
+    const j = await r.json();
+    for (const p of j.data || []) {
+      const a = p.attributes || {};
+      if (!a.title) continue;
+      const text = stripHtml(a.teaser_text || (a.is_public ? a.content : ''));
+      items.push({
+        id: p.id, title: a.title, date: a.published_at, url: a.url,
+        image: a.image?.large_url || a.image?.url || null,
+        excerpt: text.length > 220 ? text.slice(0, 217).trimEnd() + '…' : text,
+        public: !!a.is_public,
+      });
+    }
+    url = j.links?.next || null;
+  }
+  devlogCache = { at: Date.now(), items };
+  return items;
+}
+app.get('/v1/devlogs', async (req, res) => {
+  try {
+    const all = await loadDevlogs();
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || all.length, 1), 100);
+    res.set('Cache-Control', 'public, max-age=600').json({ items: all.slice(0, limit), total: all.length });
+  } catch (e) {
+    console.error('Devlogs failed', e);
+    res.set('Cache-Control', 'no-store').status(503).json({ items: devlogCache.items, error: 'patreon_unavailable' });
+  }
+});
+
 app.listen(PORT, () => console.log(`Seerah Patreon API listening on ${PORT}`));
