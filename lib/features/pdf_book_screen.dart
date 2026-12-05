@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pdfrx/pdfrx.dart';
 import '../data/models.dart';
+import '../l10n/strings.dart';
 
 class PdfBookScreen extends StatelessWidget {
   final Book book;
@@ -12,7 +13,7 @@ class PdfBookScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(book.title)),
       body: url == null || url.isEmpty
-          ? const Center(child: Text('Aucun PDF disponible pour cette édition.'))
+          ? Center(child: Text(tr('no_pdf')))
           : PdfViewer.uri(
               Uri.parse(url),
               useProgressiveLoading: true,

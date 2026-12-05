@@ -1,4 +1,5 @@
 // Généré : chaînes de l'interface (fr / en / ar).
+import 'strings_v1.dart';
 class Strings {
   static String lang = 'fr';
   static const supported = ['fr', 'en', 'ar'];
@@ -7,7 +8,7 @@ class Strings {
 
 /// Traduit une clé dans la langue courante, avec repli sur le français.
 String tr(String key, [Map<String, Object>? args]) {
-  var s = _t[Strings.lang]?[key] ?? _t['fr']![key] ?? key;
+  var s = v1Strings[Strings.lang]?[key] ?? _t[Strings.lang]?[key] ?? v1Strings['fr']?[key] ?? _t['fr']![key] ?? key;
   args?.forEach((k, v) => s = s.replaceAll('{$k}', '$v'));
   return s;
 }

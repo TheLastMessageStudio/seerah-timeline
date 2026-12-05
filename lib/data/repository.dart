@@ -11,8 +11,13 @@ class Repository {
   final List<Book> books;
   final List<BookPassage> bookPassages;
   final List<Map<String, dynamic>> eventEvidence;
+  final Map<String, List<QuizQuestion>> quizzes;
 
-  Repository(this.periods, this.events, this.persons, this.places, this.sources, this.books, this.bookPassages, this.eventEvidence);
+  Repository(this.periods, this.events, this.persons, this.places, this.sources, this.books, this.bookPassages, this.eventEvidence,
+      [this.quizzes = const {}]);
+
+  /// Quiz de l'événement (liste vide si aucun quiz n'est prévu pour lui).
+  List<QuizQuestion> quizFor(String eventId) => quizzes[eventId] ?? const [];
 
   static Future<List<dynamic>> _list(String f) async =>
       jsonDecode(await rootBundle.loadString('assets/data/$f')) as List<dynamic>;
@@ -39,6 +44,17 @@ class Repository {
     }).toList();
   }
 
+  /// Liste des fichiers embarqués dans l'application (null si la liste est illisible :
+  /// on suppose alors que tout est présent, comme avant).
+  static Future<Set<String>?> _assetList() async {
+    try {
+      final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+      return manifest.listAssets().toSet();
+    } catch (_) {
+      return null;
+    }
+  }
+
   static Future<Repository> load({String lang = 'fr'}) async {
     final p = await _merged('periods.json', lang);
     final e = await _merged('events.json', lang);
@@ -46,8 +62,27 @@ class Repository {
     final pl = await _merged('places.json', lang);
     final s = await _merged('sources.json', lang);
     final b = await _merged('books.json', lang);
+    // Recueils (Coran, hadiths) : présents seulement si tools/import_corpora.py a été lancé
+    // avant le build. Sinon le livre reste visible comme fiche, sans bouton de lecture.
+    final assets = await _assetList();
+    for (final m in b) {
+      final av = m['availability'];
+      final path = av == 'quran_import_required'
+          ? 'assets/data/quran_ar.json'
+          : (av == 'hadith_import_required' ? 'assets/data/hadith/${m['id']}.json' : null);
+      if (path != null && assets != null && !assets.contains(path)) m['availability'] = 'metadata_only';
+    }
     final bp = await _list('book_passages.json');
     final evidence = await _list('event_evidence.json');
+    final quizRaw = await _tr(lang, 'quizzes.json');
+    final quizzes = <String, List<QuizQuestion>>{
+      for (final entry in quizRaw.entries)
+        if (entry.value is List)
+          entry.key: (entry.value as List)
+              .map((q) => QuizQuestion.fromJson(Map<String, dynamic>.from(q as Map)))
+              .where((q) => q.options.length >= 2 && q.answer >= 0 && q.answer < q.options.length)
+              .toList(),
+    };
     return Repository(
       p.map(Period.fromJson).toList(),
       e.map(Event.fromJson).toList()..sort((a, b) => a.sortOrder.compareTo(b.sortOrder)),
@@ -57,6 +92,7 @@ class Repository {
       b.map(Book.fromJson).toList(),
       bp.map((x) => BookPassage.fromJson(Map<String, dynamic>.from(x as Map))).toList(),
       evidence.map((x) => Map<String, dynamic>.from(x as Map)).toList(),
+      quizzes,
     );
   }
 

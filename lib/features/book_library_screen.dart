@@ -74,7 +74,7 @@ class _BookLibraryScreenState extends State<BookLibraryScreen> {
                                 if (book.pdfUrl != null) ...[
                                   const SizedBox(height: 3),
                                   Text(Strings.lang == 'en' ? 'PDF reader in app' : (Strings.lang == 'ar' ? 'قارئ PDF داخل التطبيق' : 'Lecteur PDF intégré'), style: TextStyle(color: cs.primary, fontSize: 12, fontWeight: FontWeight.w600)),
-                                ] else if (book.availability != 'hadith_import_required' && book.availability != 'quran_import_required') ...[
+                                ] else if (book.availability != 'hadith_import_required' && book.availability != 'quran_import_required' && book.availability != 'metadata_only') ...[
                                   const SizedBox(height: 3),
                                   Text(Strings.lang == 'en' ? 'In-app reading not yet integrated' : (Strings.lang == 'ar' ? 'القراءة داخل التطبيق غير مدمجة بعد' : 'Lecture intégrée non disponible pour le moment'), style: TextStyle(color: cs.onSurfaceVariant, fontSize: 12)),
                                 ],

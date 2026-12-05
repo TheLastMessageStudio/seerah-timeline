@@ -2,28 +2,29 @@ import 'package:flutter/material.dart';
 import '../data/models.dart';
 import '../l10n/strings.dart';
 
+/// Les six premiers visuels ont été générés par IA ; les autres sont des
+/// illustrations vectorielles originales (tools/generate_place_illustrations.py).
+const _aiAssets = {
+  'makkah_art', 'hira_art', 'thawr_art', 'madinah_oasis_art', 'hejaz_plain_art', 'khaybar_art',
+};
+
 String placeImageCaption(Place place) {
-  if (place.imageAsset != null) {
-    return switch (Strings.lang) {
-      'en' => place.imageAssetCaptionEn ?? place.imageAssetCaptionFr ?? '',
-      'ar' => place.imageAssetCaptionAr ?? place.imageAssetCaptionFr ?? '',
-      _ => place.imageAssetCaptionFr ?? '',
-    };
-  }
-  return place.imageCaptionFr ?? '';
+  if (place.imageAsset == null) return '';
+  return switch (Strings.lang) {
+    'en' => place.imageAssetCaptionEn ?? place.imageAssetCaptionFr ?? '',
+    'ar' => place.imageAssetCaptionAr ?? place.imageAssetCaptionFr ?? '',
+    _ => place.imageAssetCaptionFr ?? '',
+  };
 }
 
 String placeImageCreditLine(Place place) {
-  if (place.imageAsset != null) {
-    return switch (Strings.lang) {
-      'en' => 'Original AI-generated illustration · educational artwork, not documentary',
-      'ar' => 'رسم توضيحي مولّد بالذكاء الاصطناعي · مادة تعليمية غير توثيقية',
-      _ => 'Illustration originale générée par IA · visuel pédagogique non documentaire',
-    };
-  }
-  return '${place.imageCredit ?? ''} · ${place.imageLicense ?? ''}';
+  final asset = place.imageAsset ?? '';
+  if (asset.contains('_game')) return tr('image_credit_game');
+  final ai = _aiAssets.any(asset.contains);
+  return tr(ai ? 'image_credit_ai' : 'image_credit_original');
 }
 
+/// Image d'un lieu, toujours locale : l'application reste illustrée sans Internet.
 class PlaceImage extends StatelessWidget {
   final Place place;
   final double? width;
@@ -38,42 +39,32 @@ class PlaceImage extends StatelessWidget {
     this.fit = BoxFit.cover,
   });
 
-  Widget _placeholder(BuildContext context) => Container(
-    width: width,
-    height: height,
-    color: Theme.of(context).colorScheme.surfaceContainerHighest,
-    child: const Center(child: Icon(Icons.image_not_supported_outlined, size: 34)),
-  );
+  Widget _placeholder(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Container(
+      width: width,
+      height: height,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [cs.primary.withOpacity(.25), cs.secondary.withOpacity(.35)],
+        ),
+      ),
+      child: Center(child: Icon(Icons.landscape_rounded, size: 40, color: cs.primary)),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final asset = place.imageAsset;
-    if (asset != null && asset.isNotEmpty) {
-      return Image.asset(
-        asset,
-        width: width,
-        height: height,
-        fit: fit,
-        errorBuilder: (_, __, ___) => place.imageUrl == null
-            ? _placeholder(context)
-            : Image.network(
-                place.imageUrl!,
-                width: width,
-                height: height,
-                fit: fit,
-                errorBuilder: (_, __, ___) => _placeholder(context),
-              ),
-      );
-    }
-    if (place.imageUrl != null && place.imageUrl!.isNotEmpty) {
-      return Image.network(
-        place.imageUrl!,
-        width: width,
-        height: height,
-        fit: fit,
-        errorBuilder: (_, __, ___) => _placeholder(context),
-      );
-    }
-    return _placeholder(context);
+    if (asset == null || asset.isEmpty) return _placeholder(context);
+    return Image.asset(
+      asset,
+      width: width,
+      height: height,
+      fit: fit,
+      errorBuilder: (_, __, ___) => _placeholder(context),
+    );
   }
 }

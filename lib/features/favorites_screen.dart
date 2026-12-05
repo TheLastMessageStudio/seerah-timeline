@@ -4,10 +4,12 @@ import '../core/widgets.dart';
 import '../data/models.dart';
 import '../state/app_state.dart';
 import 'nav.dart';
+import '../core/premium_widgets.dart';
 
 class FavoritesScreen extends StatefulWidget {
   final AppState state;
-  const FavoritesScreen({super.key, required this.state});
+  final bool showTitle;
+  const FavoritesScreen({super.key, required this.state, this.showTitle = true});
   @override
   State<FavoritesScreen> createState() => _FavoritesScreenState();
 }
@@ -22,7 +24,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
         ? s.repo.events.where((e) => s.favorites.contains(e.id)).toList()
         : s.history.map(s.repo.event).whereType<Event>().toList();
     return Column(children: [
-      ScreenTitle(tr('personal_reading')),
+      if (widget.showTitle) ScreenTitle(tr('personal_reading')) else const SizedBox(height: 12),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: SegmentedButton<int>(
@@ -46,9 +48,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                   return Card(
                     child: ListTile(
                       leading: Icon(s.read.contains(e.id) ? Icons.check_circle : Icons.circle_outlined),
-                      title: Text(e.title),
-                      subtitle: Text(e.dateLabel),
-                      trailing: Icon(s.canOpenEvent(e) ? Icons.chevron_right : Icons.lock_outline),
+                      title: Text(e.title, maxLines: 2, overflow: TextOverflow.ellipsis),
+                      subtitle: Text(e.dateLabel, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      trailing: s.canOpenEvent(e) ? const Icon(Icons.chevron_right) : (s.isWaitingForRelease(e.id) ? const SoonBadge() : const PremiumBadge(compact: true)),
                       onTap: () => openEvent(context, s, e),
                     ),
                   );

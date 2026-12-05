@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../core/arabic_search.dart';
@@ -39,10 +40,12 @@ class _CorpusReaderScreenState extends State<CorpusReaderScreen> {
                 const SizedBox(height: 12),
                 Text(tr('corpus_not_imported'), style: tt.titleMedium, textAlign: TextAlign.center),
                 const SizedBox(height: 8),
-                Text(tr('corpus_import_instruction'), textAlign: TextAlign.center),
-                const SizedBox(height: 12),
-                SelectableText('python tools/import_corpora.py', textAlign: TextAlign.center,
-                    style: tt.bodyMedium?.copyWith(fontFamily: 'monospace', color: cs.primary)),
+                if (kDebugMode) Text(tr('corpus_import_instruction'), textAlign: TextAlign.center),
+                if (kDebugMode) ...[
+                  const SizedBox(height: 12),
+                  SelectableText('python tools/import_corpora.py', textAlign: TextAlign.center,
+                      style: tt.bodyMedium?.copyWith(fontFamily: 'monospace', color: cs.primary)),
+                ],
               ],
             )));
           }

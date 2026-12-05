@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../data/models.dart';
 import '../l10n/strings.dart';
 import '../state/app_state.dart';
 import 'nav.dart';
@@ -134,6 +133,9 @@ List<FamilyRelation> familyRelationsFor(String personId) {
   addParent('aisha', 'abu_bakr');
   addParent('hafsa', 'umar');
   addParent('umm_habiba', 'abu_sufyan');
+  // Hasan et Husayn sont dessinés sous Fatimah ; Ali est leur père.
+  addParent('hasan', 'ali');
+  addParent('husayn', 'ali');
   // Liens collatéraux explicitement documentés, absents de la seule lignée
   // verticale (cousins, parenté maternelle et liens sociaux non biologiques).
   const explicitKinship = <String, Map<String, List<String>>>{

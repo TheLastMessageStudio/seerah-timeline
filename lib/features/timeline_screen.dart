@@ -4,6 +4,7 @@ import '../core/widgets.dart';
 import '../data/models.dart';
 import '../state/app_state.dart';
 import 'nav.dart';
+import '../core/premium_widgets.dart';
 
 class TimelineScreen extends StatefulWidget {
   final AppState state;
@@ -122,14 +123,14 @@ class _TimelineTile extends StatelessWidget {
                   Row(children: [
                     Icon(precisionIcon(event.datePrecision), size: 14, color: cs.primary),
                     const SizedBox(width: 4),
-                    Expanded(child: Text(event.dateLabel, style: Theme.of(context).textTheme.labelMedium)),
-                    if (locked) const Icon(Icons.lock_outline, size: 16),
+                    Expanded(child: Text(event.dateLabel, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.labelMedium)),
+                    if (locked) (state.isWaitingForRelease(event.id) ? const SoonBadge() : const PremiumBadge(compact: true)),
                     if (state.favorites.contains(event.id)) Icon(Icons.favorite, size: 16, color: cs.error),
                   ]),
                   const SizedBox(height: 6),
-                  Text(event.title, style: Theme.of(context).textTheme.titleMedium),
+                  Text(event.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 4),
-                  Text(locked ? tr('premium_content') : event.summary,
+                  Text(locked ? (state.isWaitingForRelease(event.id) ? tr('soon_content') : tr('premium_content')) : event.summary,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: locked ? TextStyle(color: cs.outline, fontStyle: FontStyle.italic) : null),

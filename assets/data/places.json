@@ -11,10 +11,10 @@
     "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
     "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Masjid_Al_Haram._Mecca,_Saudi_Arabia.jpg",
     "imageCaptionFr": "Photographie contemporaine de la mosquée sacrée à La Mecque ; elle ne représente pas la ville au VIIe siècle.",
-    "imageAsset": "assets/images/generated/makkah_art.webp",
-    "imageAssetCaptionFr": "Illustration artistique de Makkah et de la Kaʿba ; elle ne constitue pas une reconstitution archéologique.",
-    "imageAssetCaptionEn": "Artistic illustration of Makkah and the Kaʿbah; it is not an archaeological reconstruction.",
-    "imageAssetCaptionAr": "رسم فني لمكة والكعبة؛ وليس إعادة بناء أثرية أو صورة تاريخية."
+    "imageAsset": "assets/images/game/makkah_game.webp",
+    "imageAssetCaptionFr": "Capture de The Last Message : reconstitution du jeu en cours de développement, non définitive.",
+    "imageAssetCaptionEn": "Screenshot from The Last Message: the game's reconstruction, still in development and not final.",
+    "imageAssetCaptionAr": "لقطة من لعبة «الرسالة الأخيرة»: إعادة بناء قيد التطوير، وليست نهائية."
   },
   {
     "id": "jabal_al_nur",
@@ -28,10 +28,10 @@
     "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Jabal_al-Nour_And_cave_Hira.jpg",
     "imageCaptionFr": "Mont al-Nour et zone de la grotte de Hira — photographie contemporaine du lieu, pas une image de l’époque de la révélation.",
-    "imageAsset": "assets/images/generated/hira_art.webp",
-    "imageAssetCaptionFr": "Illustration artistique d’une entrée de grotte dans les montagnes du Hijaz ; elle ne constitue pas une photographie du site.",
-    "imageAssetCaptionEn": "Artistic illustration of a cave entrance in the Hijaz mountains; it is not a photograph of the site.",
-    "imageAssetCaptionAr": "رسم فني لمدخل كهف في جبال الحجاز؛ وليس صورة فوتوغرافية للموقع."
+    "imageAsset": "assets/images/game/jabal_al_nur_game.webp",
+    "imageAssetCaptionFr": "Capture de The Last Message : reconstitution du jeu en cours de développement, non définitive.",
+    "imageAssetCaptionEn": "Screenshot from The Last Message: the game's reconstruction, still in development and not final.",
+    "imageAssetCaptionAr": "لقطة من لعبة «الرسالة الأخيرة»: إعادة بناء قيد التطوير، وليست نهائية."
   },
   {
     "id": "thawr",
@@ -45,10 +45,10 @@
     "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Thawr_Area_in_Makkah.jpg",
     "imageCaptionFr": "Vue contemporaine du secteur du mont Thawr à Makkah ; la photo ne montre pas une reconstitution de la cachette historique.",
-    "imageAsset": "assets/images/generated/thawr_art.webp",
-    "imageAssetCaptionFr": "Illustration artistique d’un relief rocheux et d’une cavité ; elle ne localise pas précisément la grotte historique.",
-    "imageAssetCaptionEn": "Artistic illustration of rocky terrain and a cave; it does not precisely depict the historical cave.",
-    "imageAssetCaptionAr": "رسم فني لتضاريس صخرية وتجويف؛ ولا يحدد موقع الغار التاريخي بدقة."
+    "imageAsset": "assets/images/game/thawr_game.webp",
+    "imageAssetCaptionFr": "Capture de The Last Message : reconstitution du jeu en cours de développement, non définitive.",
+    "imageAssetCaptionEn": "Screenshot from The Last Message: the game's reconstruction, still in development and not final.",
+    "imageAssetCaptionAr": "لقطة من لعبة «الرسالة الأخيرة»: إعادة بناء قيد التطوير، وليست نهائية."
   },
   {
     "id": "mina",
@@ -61,7 +61,11 @@
     "imageLicense": "CC BY 3.0",
     "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0/",
     "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Mina,_Mecca_Saudi_Arabia_-_panoramio.jpg",
-    "imageCaptionFr": "Vue contemporaine de Mina et de ses installations de pèlerinage, sans rapport visuel direct avec les rencontres du VIIe siècle."
+    "imageCaptionFr": "Vue contemporaine de Mina et de ses installations de pèlerinage, sans rapport visuel direct avec les rencontres du VIIe siècle.",
+    "imageAsset": "assets/images/game/mina_game.webp",
+    "imageAssetCaptionFr": "Capture de The Last Message : reconstitution du jeu en cours de développement, non définitive.",
+    "imageAssetCaptionEn": "Screenshot from The Last Message: the game's reconstruction, still in development and not final.",
+    "imageAssetCaptionAr": "لقطة من لعبة «الرسالة الأخيرة»: إعادة بناء قيد التطوير، وليست نهائية."
   },
   {
     "id": "taif",
@@ -74,7 +78,11 @@
     "imageLicense": "CC BY 2.0",
     "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0/",
     "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Taif,_Saudi_Arabia.jpg",
-    "imageCaptionFr": "Vue contemporaine du vieux Taïf, non une reconstitution de la ville au VIIe siècle."
+    "imageCaptionFr": "Vue contemporaine du vieux Taïf, non une reconstitution de la ville au VIIe siècle.",
+    "imageAsset": "assets/images/generated/taif_art.webp",
+    "imageAssetCaptionFr": "Illustration d'ambiance : une ville d'altitude entourée de montagnes, évoquant Tâ'if.",
+    "imageAssetCaptionEn": "Atmospheric illustration: a highland town ringed by mountains, evoking Ṭāʾif.",
+    "imageAssetCaptionAr": "رسم توضيحي: بلدة جبلية تحيط بها الجبال، تستحضر الطائف."
   },
   {
     "id": "hudaybiyyah",
@@ -87,7 +95,11 @@
     "imageLicense": "CC BY-SA 3.0",
     "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Hudaibiyah_Mosque_-_panoramio.jpg",
-    "imageCaptionFr": "Mosquée contemporaine d’al-Hudaybiyyah photographiée en 2015 ; elle commémore la zone, sans être un vestige du traité du VIIe siècle."
+    "imageCaptionFr": "Mosquée contemporaine d’al-Hudaybiyyah photographiée en 2015 ; elle commémore la zone, sans être un vestige du traité du VIIe siècle.",
+    "imageAsset": "assets/images/generated/hudaybiyyah_art.webp",
+    "imageAssetCaptionFr": "Illustration d'ambiance : une plaine désertique à l'approche de Makkah.",
+    "imageAssetCaptionEn": "Atmospheric illustration: a desert plain on the approach to Makkah.",
+    "imageAssetCaptionAr": "رسم توضيحي: سهل صحراوي على مشارف مكة."
   },
   {
     "id": "quba",
@@ -100,7 +112,11 @@
     "imageLicense": "CC BY-SA 4.0",
     "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Quba_Masjid.jpg",
-    "imageCaptionFr": "Photographie contemporaine de la mosquée de Quba ; le bâtiment visible n’est pas la construction du VIIe siècle."
+    "imageCaptionFr": "Photographie contemporaine de la mosquée de Quba ; le bâtiment visible n’est pas la construction du VIIe siècle.",
+    "imageAsset": "assets/images/generated/quba_art.webp",
+    "imageAssetCaptionFr": "Illustration d'ambiance : une oasis de palmiers au sud de Médine.",
+    "imageAssetCaptionEn": "Atmospheric illustration: a palm oasis south of Madinah.",
+    "imageAssetCaptionAr": "رسم توضيحي: واحة نخيل جنوب المدينة."
   },
   {
     "id": "madinah",
@@ -130,7 +146,11 @@
     "imageLicense": "CC BY 4.0",
     "imageLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Uhud,_Medina,_20241002_091210_028.jpg",
-    "imageCaptionFr": "Photographie contemporaine du mont Uhud ; les positions historiques précises du combat doivent être distinguées du paysage actuel."
+    "imageCaptionFr": "Photographie contemporaine du mont Uhud ; les positions historiques précises du combat doivent être distinguées du paysage actuel.",
+    "imageAsset": "assets/images/generated/uhud_art.webp",
+    "imageAssetCaptionFr": "Illustration d'ambiance : le massif d'Uhud au coucher du soleil.",
+    "imageAssetCaptionEn": "Atmospheric illustration: the Uḥud massif at sunset.",
+    "imageAssetCaptionAr": "رسم توضيحي: جبل أحد عند الغروب."
   },
   {
     "id": "badr",
@@ -160,7 +180,11 @@
     "imageLicense": "CC BY-SA 4.0",
     "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Aksum_main_stelae.jpg",
-    "imageCaptionFr": "Stèles contemporaines visibles à Aksoum, ancien centre du royaume aksoumite ; cette photo ne localise pas le palais du Négus."
+    "imageCaptionFr": "Stèles contemporaines visibles à Aksoum, ancien centre du royaume aksoumite ; cette photo ne localise pas le palais du Négus.",
+    "imageAsset": "assets/images/generated/abyssinia_art.webp",
+    "imageAssetCaptionFr": "Illustration d'ambiance : une côte verdoyante évoquant l'Abyssinie.",
+    "imageAssetCaptionEn": "Atmospheric illustration: a green coastline evoking Abyssinia.",
+    "imageAssetCaptionAr": "رسم توضيحي: ساحل أخضر يستحضر الحبشة."
   },
   {
     "id": "khaybar",
@@ -184,14 +208,22 @@
     "nameAr": "حنين",
     "lat": 21.55,
     "lon": 40.05,
-    "free": false
+    "free": false,
+    "imageAsset": "assets/images/generated/hunayn_art.webp",
+    "imageAssetCaptionFr": "Illustration d'ambiance : une vallée entre les montagnes au crépuscule.",
+    "imageAssetCaptionEn": "Atmospheric illustration: a valley between mountains at dusk.",
+    "imageAssetCaptionAr": "رسم توضيحي: وادٍ بين الجبال عند الغسق."
   },
   {
     "id": "wadi_al_qura",
     "nameAr": "وادي القرى",
     "lat": 26.6,
     "lon": 37.9,
-    "free": false
+    "free": false,
+    "imageAsset": "assets/images/generated/wadi_al_qura_art.webp",
+    "imageAssetCaptionFr": "Illustration d'ambiance : une vallée d'oasis au nord de Médine.",
+    "imageAssetCaptionEn": "Atmospheric illustration: an oasis valley north of Madinah.",
+    "imageAssetCaptionAr": "رسم توضيحي: وادٍ من الواحات شمال المدينة."
   },
   {
     "id": "mutah",
@@ -200,12 +232,10 @@
     "lon": 35.6972,
     "free": false,
     "description": "Site actuel associé à la région de Muʿtah en Jordanie ; la localisation des phases exactes de la bataille du VIIe siècle demeure à distinguer du site moderne.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Battle_of_Mu%27tah.jpg",
-    "imageCredit": "Bashar Tabbah",
-    "imageLicense": "CC BY-SA 4.0",
-    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Battle_of_Mu%27tah.jpg",
-    "imageCaptionFr": "Vestiges archéologiques dans la région de Muʿtah, photographiés en 2013 ; ce ne sont pas des positions de bataille identifiées."
+    "imageAsset": "assets/images/generated/mutah_art.webp",
+    "imageAssetCaptionFr": "Illustration d'ambiance : une plaine au crépuscule, au sud du Levant.",
+    "imageAssetCaptionEn": "Atmospheric illustration: a plain at dusk in the southern Levant.",
+    "imageAssetCaptionAr": "رسم توضيحي: سهل عند الغسق في جنوب الشام."
   },
   {
     "id": "al_abwa",
@@ -219,7 +249,11 @@
     "imageLicenseUrl": null,
     "imageSourceUrl": null,
     "imageUrl": null,
-    "description": "Localité de la route historique entre Makkah et Madinah, traditionnellement associée au décès d’Âmina, la mère du Prophète ﷺ. Les sources biographiques situent l’épisode sur le trajet de retour depuis Yathrib. Le point de la carte représente la localité moderne et reste indicatif."
+    "description": "Localité de la route historique entre Makkah et Madinah, traditionnellement associée au décès d’Âmina, la mère du Prophète ﷺ. Les sources biographiques situent l’épisode sur le trajet de retour depuis Yathrib. Le point de la carte représente la localité moderne et reste indicatif.",
+    "imageAsset": "assets/images/generated/al_abwa_art.webp",
+    "imageAssetCaptionFr": "Illustration d'ambiance : la plaine d'al-Abwâ' entre Makkah et Médine.",
+    "imageAssetCaptionEn": "Atmospheric illustration: the plain of al-Abwāʾ between Makkah and Madinah.",
+    "imageAssetCaptionAr": "رسم توضيحي: سهل الأبواء بين مكة والمدينة."
   },
   {
     "id": "qiblatayn",
@@ -233,7 +267,11 @@
     "imageLicenseUrl": null,
     "imageSourceUrl": null,
     "imageUrl": null,
-    "description": "Mosquée de Madinah traditionnellement associée au récit du changement de direction de la prière vers la Kaʿba. L’identification commémorative du lieu ne signifie pas que le bâtiment actuel soit celui du VIIe siècle ; la notice sert de repère géographique."
+    "description": "Mosquée de Madinah traditionnellement associée au récit du changement de direction de la prière vers la Kaʿba. L’identification commémorative du lieu ne signifie pas que le bâtiment actuel soit celui du VIIe siècle ; la notice sert de repère géographique.",
+    "imageAsset": "assets/images/generated/qiblatayn_art.webp",
+    "imageAssetCaptionFr": "Illustration d'ambiance : une palmeraie de Médine au petit matin.",
+    "imageAssetCaptionEn": "Atmospheric illustration: a Madinah palm grove in the early morning.",
+    "imageAssetCaptionAr": "رسم توضيحي: بستان نخيل في المدينة في الصباح الباكر."
   },
   {
     "id": "arafat",
@@ -247,7 +285,11 @@
     "imageLicenseUrl": null,
     "imageSourceUrl": null,
     "imageUrl": null,
-    "description": "Grande plaine à l’est de Makkah, étape centrale du pèlerinage. Le wuqûf se déroule dans l’ensemble de la zone d’Arafat : il ne faut pas réduire le rite au fait de monter sur Jabal al-Rahmah. Le repère cartographique indique un point de la plaine."
+    "description": "Grande plaine à l’est de Makkah, étape centrale du pèlerinage. Le wuqûf se déroule dans l’ensemble de la zone d’Arafat : il ne faut pas réduire le rite au fait de monter sur Jabal al-Rahmah. Le repère cartographique indique un point de la plaine.",
+    "imageAsset": "assets/images/game/arafat_game.webp",
+    "imageAssetCaptionFr": "Capture de The Last Message : reconstitution du jeu en cours de développement, non définitive.",
+    "imageAssetCaptionEn": "Screenshot from The Last Message: the game's reconstruction, still in development and not final.",
+    "imageAssetCaptionAr": "لقطة من لعبة «الرسالة الأخيرة»: إعادة بناء قيد التطوير، وليست نهائية."
   },
   {
     "id": "dar_al_arqam",
@@ -255,7 +297,11 @@
     "lon": 39.8265,
     "free": true,
     "description": "Site traditionnellement associé à la maison d’al-Arqam, où les premiers musulmans se réunissaient. L’emplacement exact et les vestiges visibles aujourd’hui ne doivent pas être présentés comme une identification archéologique certaine.",
-    "mapPrecision": "approximate"
+    "mapPrecision": "approximate",
+    "imageAsset": "assets/images/game/dar_al_arqam_game.webp",
+    "imageAssetCaptionFr": "Capture de The Last Message : reconstitution du jeu en cours de développement, non définitive.",
+    "imageAssetCaptionEn": "Screenshot from The Last Message: the game's reconstruction, still in development and not final.",
+    "imageAssetCaptionAr": "لقطة من لعبة «الرسالة الأخيرة»: إعادة بناء قيد التطوير، وليست نهائية."
   },
   {
     "id": "safa_marwa",
@@ -263,7 +309,11 @@
     "lon": 39.8261,
     "free": true,
     "description": "Les monticules d’al-Safâ et d’al-Marwa, dans l’enceinte de la Mosquée sacrée. Le repère cartographique désigne la zone rituelle actuelle, sans reconstituer l’aspect du site au VIIe siècle.",
-    "mapPrecision": "modern_area"
+    "mapPrecision": "modern_area",
+    "imageAsset": "assets/images/generated/safa_marwa_art.webp",
+    "imageAssetCaptionFr": "Illustration d'ambiance : la vallée entre deux collines au lever du jour.",
+    "imageAssetCaptionEn": "Atmospheric illustration: the valley between two hills at dawn.",
+    "imageAssetCaptionAr": "رسم توضيحي: الوادي بين التلين عند الفجر."
   },
   {
     "id": "masjid_nabawi",
@@ -271,7 +321,11 @@
     "lon": 39.6113,
     "free": true,
     "description": "Emplacement de la Mosquée du Prophète à Madinah. Le bâtiment actuel a connu de nombreux agrandissements ; le point ne représente pas les dimensions de la première mosquée.",
-    "mapPrecision": "modern_area"
+    "mapPrecision": "modern_area",
+    "imageAsset": "assets/images/generated/masjid_nabawi_art.webp",
+    "imageAssetCaptionFr": "Illustration d'ambiance : Médine, ses maisons et ses palmiers.",
+    "imageAssetCaptionEn": "Atmospheric illustration: Madinah, its houses and palm trees.",
+    "imageAssetCaptionAr": "رسم توضيحي: المدينة ببيوتها ونخيلها."
   },
   {
     "id": "khandaq",
@@ -279,7 +333,11 @@
     "lon": 39.579,
     "free": true,
     "description": "Zone traditionnellement associée au fossé défensif au nord de Madinah. Le tracé exact du fossé historique n’est pas restitué par ce point indicatif.",
-    "mapPrecision": "approximate"
+    "mapPrecision": "approximate",
+    "imageAsset": "assets/images/generated/khandaq_art.webp",
+    "imageAssetCaptionFr": "Illustration d'ambiance : la tranchée creusée au nord de Médine.",
+    "imageAssetCaptionEn": "Atmospheric illustration: the trench dug north of Madinah.",
+    "imageAssetCaptionAr": "رسم توضيحي: الخندق المحفور شمال المدينة."
   },
   {
     "id": "tabuk",
@@ -287,7 +345,11 @@
     "lon": 36.5662,
     "free": true,
     "description": "Ville de Tabuk, repère régional de l’expédition traditionnellement située en 9 AH. Le point désigne la ville actuelle, non un campement précisément identifié.",
-    "mapPrecision": "regional"
+    "mapPrecision": "regional",
+    "imageAsset": "assets/images/generated/tabuk_art.webp",
+    "imageAssetCaptionFr": "Illustration d'ambiance : les reliefs gréseux du nord du Hedjaz.",
+    "imageAssetCaptionEn": "Atmospheric illustration: the sandstone ridges of northern Hejaz.",
+    "imageAssetCaptionAr": "رسم توضيحي: التلال الرملية في شمال الحجاز."
   },
   {
     "id": "muzdalifah",
@@ -295,6 +357,10 @@
     "lon": 39.911,
     "free": true,
     "description": "Zone de Muzdalifah entre ʿArafât et Minâ, étape des rites du pèlerinage. Le repère désigne la zone actuelle et non un emplacement précis de campement au VIIe siècle.",
-    "mapPrecision": "modern_area"
+    "mapPrecision": "modern_area",
+    "imageAsset": "assets/images/game/muzdalifah_game.webp",
+    "imageAssetCaptionFr": "Capture de The Last Message : reconstitution du jeu en cours de développement, non définitive.",
+    "imageAssetCaptionEn": "Screenshot from The Last Message: the game's reconstruction, still in development and not final.",
+    "imageAssetCaptionAr": "لقطة من لعبة «الرسالة الأخيرة»: إعادة بناء قيد التطوير، وليست نهائية."
   }
 ]

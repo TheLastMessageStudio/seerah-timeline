@@ -34,7 +34,7 @@ class Place {
   final bool free;
   final String? imageUrl, imageAsset, imageCredit, imageLicense, imageLicenseUrl, imageSourceUrl, imageCaptionFr;
   final String? imageAssetCaptionFr, imageAssetCaptionEn, imageAssetCaptionAr;
-  bool get hasImage => (imageAsset != null && imageAsset!.isNotEmpty) || (imageUrl != null && imageUrl!.isNotEmpty);
+  bool get hasImage => imageAsset != null && imageAsset!.isNotEmpty;
   Place({required this.id, required this.name, required this.nameAr, required this.description, required this.lat, required this.lon, required this.free, this.imageUrl, this.imageAsset, this.imageCredit, this.imageLicense, this.imageLicenseUrl, this.imageSourceUrl, this.imageCaptionFr, this.imageAssetCaptionFr, this.imageAssetCaptionEn, this.imageAssetCaptionAr});
   factory Place.fromJson(Map<String, dynamic> j) => Place(
       id: j['id'],
@@ -177,5 +177,20 @@ class BookPassage {
         pageStart: j['pageStart'],
         pageEnd: j['pageEnd'],
         eventIds: List<String>.from(j['eventIds'] ?? const []),
+      );
+}
+
+/// Question de quiz propre à un événement (assets/data/i18n/<lang>/quizzes.json).
+class QuizQuestion {
+  final String question;
+  final List<String> options;
+  final int answer;
+  final String explain;
+  const QuizQuestion(this.question, this.options, this.answer, this.explain);
+  factory QuizQuestion.fromJson(Map<String, dynamic> j) => QuizQuestion(
+        j['q'] as String,
+        List<String>.from(j['options'] as List),
+        j['answer'] as int,
+        (j['explain'] ?? '') as String,
       );
 }

@@ -1,11 +1,8 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import '../data/models.dart';
 import '../l10n/strings.dart';
 import '../state/app_state.dart';
-import 'nav.dart';
 
 class CalendarScreen extends StatefulWidget {
   final AppState state;
@@ -15,11 +12,6 @@ class CalendarScreen extends StatefulWidget {
 }
 
 class _CalendarScreenState extends State<CalendarScreen> {
-  late final Future<List<Map<String, dynamic>>> _schedule = _load();
-  Future<List<Map<String, dynamic>>> _load() async {
-    final raw = await rootBundle.loadString('assets/data/release_schedule.json');
-    return (jsonDecode(raw) as List).cast<Map<String, dynamic>>();
-  }
 
   String _date(String value) {
     final d = DateTime.parse(value);
@@ -80,11 +72,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<List<Map<String, dynamic>>>(
-    future: _schedule,
-    builder: (context, snapshot) {
-      if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
-      final rows = snapshot.data!;
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: widget.state,
+    builder: (context, _) {
+      // Calendrier central : celui du serveur s'il a été modifié par l'administrateur.
+      final rows = widget.state.releaseScheduleRows;
       final releaseDays = rows.map((r) => r['releaseDate'] as String).toSet();
       final eventsById = <String, Event>{for (final e in widget.state.repo.events) e.id: e};
       final cs = Theme.of(context).colorScheme;

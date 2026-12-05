@@ -10,6 +10,9 @@ import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
 
+import '../app/config.dart';
+import '../l10n/strings.dart';
+
 /// Patreon membership client. Secrets and OAuth token exchange stay on backend.
 ///
 /// Deux chemins permettent de finaliser la connexion :
@@ -19,13 +22,14 @@ import 'package:uuid/uuid.dart';
 ///    serveur si l'autorisation a abouti, avec un secret connu de l'app seule.
 /// Le premier qui aboutit gagne ; l'autre est ignoré.
 class PatreonService extends ChangeNotifier with WidgetsBindingObserver {
-  static const _apiBase = String.fromEnvironment('PATREON_API_BASE_URL');
+  static const _apiBase = AppConfig.apiBase;
   static const _tokenKey = 'patreon_app_session';
   static const _installKey = 'seerah_installation_id';
   static const _pendingKey = 'patreon_pending_oauth';
   static const _callbackScheme = 'seerahtimeline';
   static const _pendingLifetime = Duration(minutes: 30);
-  static const _timeout = Duration(seconds: 20);
+  // Render (offre gratuite) peut mettre 30 à 50 s à se réveiller.
+  static const _timeout = Duration(seconds: 60);
 
   final FlutterSecureStorage _secure = const FlutterSecureStorage();
   final AppLinks _links = AppLinks();
@@ -37,6 +41,8 @@ class PatreonService extends ChangeNotifier with WidgetsBindingObserver {
   bool connected = false;
   String? tierName;
   String? tierCode;
+  /// Nom du compte Patreon connecté, pour que l'utilisateur sache lequel est lié.
+  String? accountName;
   Set<String> entitlements = {};
   DateTime? validUntil;
   String? error;
@@ -54,7 +60,7 @@ class PatreonService extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> init() async {
     if (!configured) {
-      error = 'Service Patreon non configuré : URL du serveur manquante.';
+      error = tr('pt_err_not_configured');
       notifyListeners();
       return;
     }
@@ -93,7 +99,7 @@ class PatreonService extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> connect() async {
     if (!configured || installationId == null) {
-      error = 'Connexion Patreon indisponible : configuration serveur manquante.';
+      error = tr('pt_err_not_configured');
       notifyListeners();
       return;
     }
@@ -106,19 +112,25 @@ class PatreonService extends ChangeNotifier with WidgetsBindingObserver {
           .post(
             Uri.parse('$_apiBase/v1/patreon/oauth/start'),
             headers: {'Content-Type': 'application/json'},
-            body: jsonEncode({'installation_id': installationId, 'poll_secret': secret}),
+            // « seerah_web » : le serveur renverra vers la page web au lieu du lien seerahtimeline://
+            body: jsonEncode({'installation_id': installationId, 'poll_secret': secret, if (kIsWeb) 'app': 'seerah_web'}),
           )
           .timeout(_timeout);
       if (response.statusCode != 200) throw Exception('Serveur (${response.statusCode})');
       final data = jsonDecode(response.body) as Map<String, dynamic>;
       final url = Uri.parse(data['authorization_url'] as String);
       await _setPending(secret);
-      if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+      // Navigateur : même onglet (pas de blocage de fenêtre surgissante). Au retour,
+      // la page se recharge et le « polling » récupère la session.
+      final opened = kIsWeb
+          ? await launchUrl(url, webOnlyWindowName: '_self')
+          : await launchUrl(url, mode: LaunchMode.externalApplication);
+      if (!opened) {
         await _clearPending();
-        throw Exception('Impossible d’ouvrir Patreon.');
+        throw Exception(tr('pt_err_open'));
       }
     } catch (e) {
-      error = 'Connexion impossible : ${_clean(e)}';
+      error = tr('pt_err_connect', {'e': _clean(e)});
     } finally {
       busy = false;
       notifyListeners();
@@ -177,7 +189,7 @@ class PatreonService extends ChangeNotifier with WidgetsBindingObserver {
         throw Exception('Échange refusé (${response.statusCode})');
       }
     } catch (e) {
-      error = 'Vérification Patreon impossible : ${_clean(e)}';
+      error = tr('pt_err_verify', {'e': _clean(e)});
     } finally {
       busy = false;
       notifyListeners();
@@ -217,7 +229,7 @@ class PatreonService extends ChangeNotifier with WidgetsBindingObserver {
     if (secret == null || _pollInFlight || installationId == null) return;
     if (_pendingSince != null && DateTime.now().difference(_pendingSince!) > _pendingLifetime) {
       await _clearPending();
-      error = 'La demande de connexion a expiré. Relance la connexion Patreon.';
+      error = tr('pt_err_expired');
       notifyListeners();
       return;
     }
@@ -236,7 +248,7 @@ class PatreonService extends ChangeNotifier with WidgetsBindingObserver {
           .timeout(_timeout);
       if (response.statusCode == 404) {
         await _clearPending();
-        error = 'Demande de connexion introuvable. Relance la connexion Patreon.';
+        error = tr('pt_err_unknown_request');
         return;
       }
       if (response.statusCode != 200) throw Exception('Serveur (${response.statusCode})');
@@ -250,17 +262,17 @@ class PatreonService extends ChangeNotifier with WidgetsBindingObserver {
           if (_sessionToken != null) await refreshStatus();
         case 'failed':
           await _clearPending();
-          error = 'Patreon n’a pas pu confirmer ton compte. Réessaie la connexion.';
+          error = tr('pt_err_failed');
         case 'expired':
           await _clearPending();
-          error = 'La demande de connexion a expiré. Relance la connexion Patreon.';
+          error = tr('pt_err_expired');
         default: // pending
           if (manual) {
-            error = 'Patreon n’a pas encore confirmé l’autorisation. Termine l’étape sur Patreon puis reviens ici.';
+            error = tr('pt_err_pending');
           }
       }
     } catch (e) {
-      if (manual) error = 'Vérification impossible : ${_clean(e)}';
+      if (manual) error = tr('pt_err_verify', {'e': _clean(e)});
     } finally {
       _pollInFlight = false;
       if (manual) busy = false;
@@ -276,9 +288,9 @@ class PatreonService extends ChangeNotifier with WidgetsBindingObserver {
   Future<String> checkSubscription() async {
     if (awaitingAuthorization) {
       await checkPendingNow();
-      return premium ? 'Accès Premium activé ✓' : (error ?? 'En attente de la validation Patreon.');
+      return premium ? tr('pt_msg_premium_on') : (error ?? tr('pt_msg_waiting'));
     }
-    if (_sessionToken == null) return 'Aucun compte Patreon connecté. Appuie sur « Connecter mon compte Patreon ».';
+    if (_sessionToken == null) return tr('pt_msg_not_connected');
     busy = true;
     notifyListeners();
     try {
@@ -288,8 +300,8 @@ class PatreonService extends ChangeNotifier with WidgetsBindingObserver {
       notifyListeners();
     }
     if (error != null) return error!;
-    if (premium) return 'Accès Premium actif${tierName != null ? ' : $tierName' : ''} ✓';
-    return 'Vérifié : aucun niveau Premium (Explorer ou Companion) actif sur ce compte Patreon.';
+    if (premium) return tr('pt_msg_premium_active', {'tier': tierName ?? 'Premium'});
+    return tr('pt_msg_no_premium');
   }
 
   Future<void> refreshStatus() async {
@@ -304,6 +316,7 @@ class PatreonService extends ChangeNotifier with WidgetsBindingObserver {
         _sessionToken = null;
         premium = false;
         connected = false;
+        accountName = null;
         entitlements.clear();
         notifyListeners();
         return;
@@ -314,6 +327,7 @@ class PatreonService extends ChangeNotifier with WidgetsBindingObserver {
       premium = data['premium'] == true;
       entitlements = ((data['entitlements'] as List?) ?? const []).whereType<String>().toSet();
       tierName = data['tier_name'] as String?;
+      accountName = data['patreon_name'] as String?;
       tierCode = data['tier_code'] as String?;
       final until = data['valid_until'] as String?;
       validUntil = until == null ? null : DateTime.tryParse(until)?.toLocal();
@@ -322,14 +336,35 @@ class PatreonService extends ChangeNotifier with WidgetsBindingObserver {
       // Fail closed: if Patreon cannot be checked, do not keep stale Premium access.
       premium = false;
       entitlements.clear();
-      error = 'Impossible de vérifier Patreon : ${_clean(e)}';
+      error = tr('pt_err_verify', {'e': _clean(e)});
     }
     notifyListeners();
+  }
+
+  /// Compte administrateur : créateur de la campagne ou testeur déclaré sur le serveur.
+  /// Le serveur revérifie ce droit à chaque action d'administration.
+  bool get isAdmin => tierCode == 'creator' || tierCode == 'admin';
+
+  /// Requête authentifiée vers une route d'administration du serveur.
+  Future<http.Response> adminPut(String path, Object? body) {
+    if (_sessionToken == null) throw Exception(tr('pt_msg_not_connected'));
+    return http
+        .put(
+          Uri.parse('$_apiBase$path'),
+          headers: {'Authorization': 'Bearer $_sessionToken', 'Content-Type': 'application/json'},
+          body: jsonEncode(body),
+        )
+        .timeout(_timeout);
   }
 
   /// Ouvre patreon.com dans le navigateur (pour s'y déconnecter avant de changer de compte).
   Future<void> openPatreonWebsite() async {
     await launchUrl(Uri.parse('https://www.patreon.com/home'), mode: LaunchMode.externalApplication);
+  }
+
+  /// Page publique du projet sur Patreon, pour devenir membre ou changer de niveau.
+  Future<void> openMembershipPage() async {
+    await launchUrl(Uri.parse(AppConfig.patreonPage), mode: LaunchMode.externalApplication);
   }
 
   /// Délie le compte actuel puis relance la connexion. Patreon utilise le compte ouvert
@@ -353,6 +388,7 @@ class PatreonService extends ChangeNotifier with WidgetsBindingObserver {
     connected = false;
     tierName = null;
     tierCode = null;
+    accountName = null;
     entitlements.clear();
     validUntil = null;
     notifyListeners();
@@ -411,7 +447,7 @@ class PatreonService extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   static String _clean(Object e) {
-    if (e is TimeoutException) return 'le serveur ne répond pas (délai dépassé).';
+    if (e is TimeoutException) return tr('pt_err_timeout');
     return e.toString().replaceFirst('Exception: ', '');
   }
 

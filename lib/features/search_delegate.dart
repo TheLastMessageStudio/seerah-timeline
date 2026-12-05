@@ -2,6 +2,7 @@ import '../l10n/strings.dart';
 import 'package:flutter/material.dart';
 import '../state/app_state.dart';
 import 'nav.dart';
+import '../core/premium_widgets.dart';
 
 class AppSearchDelegate extends SearchDelegate<void> {
   final AppState state;
@@ -46,7 +47,7 @@ class AppSearchDelegate extends SearchDelegate<void> {
           leading: const Icon(Icons.event),
           title: Text(e.title),
           subtitle: Text(e.dateLabel),
-          trailing: state.canOpenEvent(e) ? null : const Icon(Icons.lock_outline),
+          trailing: state.canOpenEvent(e) ? null : (state.isWaitingForRelease(e.id) ? const SoonBadge() : const PremiumBadge(compact: true)),
           onTap: () => openEvent(context, state, e),
         ),
       if (persons.isNotEmpty) _Header(tr('persons')),
@@ -55,7 +56,7 @@ class AppSearchDelegate extends SearchDelegate<void> {
           leading: const Icon(Icons.person_outline),
           title: Text(p.name),
           subtitle: Text(p.role),
-          trailing: state.canOpenPerson(p) ? null : const Icon(Icons.lock_outline),
+          trailing: state.canOpenPerson(p) ? null : const PremiumBadge(compact: true),
           onTap: () => openPerson(context, state, p),
         ),
       if (places.isNotEmpty) _Header(tr('places')),
@@ -63,7 +64,7 @@ class AppSearchDelegate extends SearchDelegate<void> {
         ListTile(
           leading: const Icon(Icons.place_outlined),
           title: Text(p.name),
-          trailing: state.canOpenPlace(p) ? null : const Icon(Icons.lock_outline),
+          trailing: state.canOpenPlace(p) ? null : const PremiumBadge(compact: true),
           onTap: () => openPlace(context, state, p),
         ),
     ]);

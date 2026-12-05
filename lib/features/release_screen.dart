@@ -1,7 +1,5 @@
 import 'dart:async';
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import '../data/models.dart';
 import '../l10n/strings.dart';
 import '../state/app_state.dart';
@@ -16,25 +14,22 @@ class ReleaseScreen extends StatefulWidget {
 }
 
 class _ReleaseScreenState extends State<ReleaseScreen> {
-  late Future<List<Map<String, dynamic>>> _future;
   Timer? _timer;
   @override
-  void initState() { super.initState(); _future = _load(); _timer = Timer.periodic(const Duration(minutes: 1), (_) { if (mounted) setState(() {}); }); }
+  void initState() { super.initState(); _timer = Timer.periodic(const Duration(minutes: 1), (_) { if (mounted) setState(() {}); }); }
   @override
   void dispose() { _timer?.cancel(); super.dispose(); }
-  Future<List<Map<String, dynamic>>> _load() async => (jsonDecode(await rootBundle.loadString('assets/data/release_schedule.json')) as List).cast<Map<String, dynamic>>();
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: Text(Strings.lang == 'en' ? 'Next release' : (Strings.lang == 'ar' ? 'الإصدار القادم' : 'Prochaine sortie'))),
-    body: FutureBuilder<List<Map<String, dynamic>>>(future: _future, builder: (context, snap) {
-      if (!snap.hasData) return const Center(child: CircularProgressIndicator());
+    body: ListenableBuilder(listenable: widget.state, builder: (context, _) {
       final now = DateTime.now();
-      final rows = snap.data!;
+      final rows = widget.state.releaseScheduleRows;
       final upcoming = rows.where((r) { final d = DateTime.parse(r['releaseDate'] as String); return !DateTime(d.year, d.month, d.day, 10).isBefore(now); }).toList();
       final eventId = widget.eventId;
       final targetedRows = eventId == null ? <Map<String, dynamic>>[] : rows.where((r) => (r['eventIds'] as List).contains(eventId)).toList();
       final next = targetedRows.isNotEmpty ? targetedRows.first : (upcoming.isEmpty ? null : upcoming.first);
-      if (next == null) return const Center(child: Text('Aucune sortie planifiée.'));
+      if (next == null) return Center(child: Text(tr('no_release_planned')));
       final rawDate = DateTime.parse(next['releaseDate'] as String);
       final date = DateTime(rawDate.year, rawDate.month, rawDate.day, 10);
       final delta = date.difference(now);
@@ -63,7 +58,7 @@ class _ReleaseScreenState extends State<ReleaseScreen> {
         Text(Strings.lang == 'en' ? 'Next batch' : (Strings.lang == 'ar' ? 'الدفعة القادمة' : 'Prochain lot'), style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 8),
         for (final e in events) Card(child: ListTile(
-          leading: Icon(widget.state.canOpenEvent(e) ? Icons.menu_book_outlined : Icons.lock_outline),
+          leading: Icon(widget.state.canOpenEvent(e) ? Icons.menu_book_outlined : Icons.schedule_rounded),
           title: Text(e.title), subtitle: Text(e.dateLabel),
           trailing: const Icon(Icons.chevron_right), onTap: () => openEvent(context, widget.state, e),
         )),

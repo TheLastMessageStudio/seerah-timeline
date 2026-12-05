@@ -1,0 +1,1579 @@
+{
+ "birth_prophet": [
+  {
+   "q": "Quel jour de la semaine le Prophète ﷺ est-il né, selon le hadith rapporté par Muslim ?",
+   "options": [
+    "Un jeudi",
+    "Un vendredi",
+    "Un mardi",
+    "Un lundi"
+   ],
+   "answer": 3,
+   "explain": "Interrogé sur le jeûne du lundi, il répond que c’est le jour de sa naissance et celui de la première révélation."
+  },
+  {
+   "q": "À quel événement renvoie l’expression « année de l’Éléphant » ?",
+   "options": [
+    "Une famine à Makkah",
+    "Une caravane venue d’Inde",
+    "L’expédition d’Abraha contre la Kaʿba",
+    "La reconstruction de la Kaʿba"
+   ],
+   "answer": 2,
+   "explain": "Abraha, gouverneur du Yémen, marcha sur Makkah avec des éléphants ; la sourate Al-Fîl évoque son échec."
+  }
+ ],
+ "abdullah_death": [
+  {
+   "q": "Dans quelle ville ʿAbd Allâh meurt-il ?",
+   "options": [
+    "Makkah",
+    "Yathrib (Médine)",
+    "Tâ’if",
+    "Gaza"
+   ],
+   "answer": 1,
+   "explain": "Tombé malade au retour d’une caravane, il reste à Yathrib chez les Banû an-Najjâr, où il meurt."
+  },
+  {
+   "q": "Quelle servante fait partie du modeste héritage laissé par ʿAbd Allâh ?",
+   "options": [
+    "Umm Ayman (Baraka)",
+    "Halîma",
+    "Sumayya",
+    "Thuwayba"
+   ],
+   "answer": 0,
+   "explain": "Umm Ayman veillera sur l’enfant, notamment au retour d’al-Abwâ’ après la mort d’Âmina."
+  }
+ ],
+ "halimah_nursing": [
+  {
+   "q": "Pourquoi les nourrices hésitaient-elles d’abord à prendre le petit Muhammad ﷺ ?",
+   "options": [
+    "Il était orphelin de père, donc peu de rétribution à espérer",
+    "Il était malade",
+    "Sa famille refusait",
+    "Il était trop âgé"
+   ],
+   "answer": 0,
+   "explain": "Les nourrices comptaient sur la générosité du père ; un orphelin promettait peu."
+  },
+  {
+   "q": "À quelle tribu appartient Halîma ?",
+   "options": [
+    "Banû Thaqîf",
+    "Banû Makhzûm",
+    "Banû Qaynuqâʿ",
+    "Banû Saʿd"
+   ],
+   "answer": 3,
+   "explain": "Halîma est des Banû Saʿd ibn Bakr, une branche de Hawâzin."
+  }
+ ],
+ "chest_opening": [
+  {
+   "q": "Avec quelle eau le cœur est-il lavé dans le récit de Muslim ?",
+   "options": [
+    "L’eau d’une source de Tâ’if",
+    "L’eau de pluie",
+    "L’eau de mer",
+    "L’eau de Zamzam"
+   ],
+   "answer": 3,
+   "explain": "Gabriel lave le cœur dans un bassin d’or avec l’eau de Zamzam."
+  },
+  {
+   "q": "Quelle conséquence l’épisode a-t-il pour l’enfant ?",
+   "options": [
+    "Il part en Syrie",
+    "Il reste définitivement chez les Banû Saʿd",
+    "Halîma le ramène à sa mère Âmina",
+    "Il est confié à Abû Tâlib"
+   ],
+   "answer": 2,
+   "explain": "Inquiète, Halîma préfère rendre l’enfant à sa mère à Makkah."
+  }
+ ],
+ "aminah_death": [
+  {
+   "q": "Où Âmina meurt-elle ?",
+   "options": [
+    "À Yathrib",
+    "À Makkah",
+    "À Tâ’if",
+    "À al-Abwâ’"
+   ],
+   "answer": 3,
+   "explain": "Elle tombe malade au retour de Yathrib et meurt à al-Abwâ’, où elle est enterrée."
+  },
+  {
+   "q": "Qui ramène l’enfant à Makkah ?",
+   "options": [
+    "Halîma",
+    "Umm Ayman",
+    "Abû Tâlib",
+    "Khadîja"
+   ],
+   "answer": 1,
+   "explain": "La servante Umm Ayman accompagnait le voyage et ramène l’orphelin."
+  }
+ ],
+ "guardianship": [
+  {
+   "q": "Quel âge a l’enfant à la mort de son grand-père, selon les biographes ?",
+   "options": [
+    "Environ 4 ans",
+    "Environ 15 ans",
+    "Environ 8 ans",
+    "Environ 12 ans"
+   ],
+   "answer": 2,
+   "explain": "ʿAbd al-Muttalib meurt environ deux ans après Âmina, quand l’enfant a près de huit ans."
+  },
+  {
+   "q": "Quel lien unit Abû Tâlib à ʿAbd Allâh, le père du Prophète ﷺ ?",
+   "options": [
+    "Beau-frère",
+    "Frère de père et de mère",
+    "Cousin",
+    "Oncle"
+   ],
+   "answer": 1,
+   "explain": "Abû Tâlib et ʿAbd Allâh sont tous deux fils de ʿAbd al-Muttalib et de Fâtima bint ʿAmr."
+  }
+ ],
+ "shepherd": [
+  {
+   "q": "Selon le hadith de Bukhari, qu’ont en commun tous les prophètes ?",
+   "options": [
+    "Ils ont été marchands",
+    "Ils ont gardé des moutons",
+    "Ils ont vécu à Makkah",
+    "Ils savaient écrire"
+   ],
+   "answer": 1,
+   "explain": "« Allah n’a envoyé aucun prophète qui n’ait gardé des moutons. »"
+  }
+ ],
+ "syria_trip": [
+  {
+   "q": "Dans quelle ville se situe la rencontre avec le moine Bahîrâ ?",
+   "options": [
+    "Bosra",
+    "Damas",
+    "Jérusalem",
+    "Gaza"
+   ],
+   "answer": 0,
+   "explain": "Les biographes placent l’ermitage de Bahîrâ à Bosra, au sud de la Syrie."
+  }
+ ],
+ "hilf_fudul": [
+  {
+   "q": "Quel est l’objet du pacte des Fudûl ?",
+   "options": [
+    "Organiser une caravane commune",
+    "Déclarer la guerre à une tribu",
+    "Défendre toute personne victime d’injustice à Makkah",
+    "Reconstruire la Kaʿba"
+   ],
+   "answer": 2,
+   "explain": "Les clans jurent de soutenir l’opprimé jusqu’à ce que son droit lui soit rendu."
+  },
+  {
+   "q": "Chez qui le pacte est-il conclu ?",
+   "options": [
+    "ʿAbd Allâh ibn Judʿân",
+    "Abû Sufyân",
+    "al-ʿÂs ibn Wâ’il",
+    "Abû Tâlib"
+   ],
+   "answer": 0,
+   "explain": "Les clans se réunissent dans la maison de ʿAbd Allâh ibn Judʿân ; al-ʿÂs était au contraire l’auteur de l’injustice."
+  }
+ ],
+ "marriage_khadijah": [
+  {
+   "q": "Quel serviteur de Khadîja accompagne le voyage en Syrie ?",
+   "options": [
+    "Bilâl",
+    "Zayd",
+    "Maysara",
+    "Waraqa"
+   ],
+   "answer": 2,
+   "explain": "Maysara rapporte à Khadîja l’honnêteté de Muhammad ﷺ, ce qui la décide à l’épouser."
+  },
+  {
+   "q": "Combien d’enfants le couple a-t-il ?",
+   "options": [
+    "Deux",
+    "Six",
+    "Quatre",
+    "Huit"
+   ],
+   "answer": 1,
+   "explain": "Deux fils morts en bas âge et quatre filles : Zaynab, Ruqayya, Umm Kulthûm et Fâtima."
+  }
+ ],
+ "kaaba_rebuild": [
+  {
+   "q": "Comment Muhammad ﷺ règle-t-il le différend sur la Pierre noire ?",
+   "options": [
+    "Il la pose sur un manteau porté par tous les clans",
+    "Il reporte la décision",
+    "Il la confie au clan le plus ancien",
+    "Il tire au sort le clan"
+   ],
+   "answer": 0,
+   "explain": "Chaque clan tient un bord du manteau ; il place ensuite la pierre lui-même."
+  },
+  {
+   "q": "Pourquoi le Hijr est-il resté hors de la Kaʿba ?",
+   "options": [
+    "Par manque de pierres",
+    "À cause d’une nouvelle crue",
+    "Sur ordre du Prophète ﷺ",
+    "Par manque d’argent licite"
+   ],
+   "answer": 3,
+   "explain": "Quraysh s’était engagé à n’utiliser que de l’argent honnête, et il n’a pas suffi."
+  }
+ ],
+ "hira_retreat": [
+  {
+   "q": "Par quoi la révélation a-t-elle commencé, selon ʿÂ’isha ?",
+   "options": [
+    "Par des rêves véridiques",
+    "Par la visite d’un moine",
+    "Par un songe de Khadîja",
+    "Par une voix entendue à la Kaʿba"
+   ],
+   "answer": 0,
+   "explain": "Ses rêves se réalisaient « comme la lueur de l’aube » (Bukhari 3)."
+  }
+ ],
+ "first_revelation": [
+  {
+   "q": "Quels sont les premiers versets révélés ?",
+   "options": [
+    "Le début de la sourate Al-ʿAlaq",
+    "Le début de la sourate Al-Fâtiha",
+    "Le verset du Trône",
+    "Le début de la sourate Al-Muddaththir"
+   ],
+   "answer": 0,
+   "explain": "« Lis, au nom de ton Seigneur qui a créé… » (96:1-5)."
+  },
+  {
+   "q": "Sur quoi Khadîja fonde-t-elle son réconfort ?",
+   "options": [
+    "Sur un rêve qu’elle a fait",
+    "Sur l’avis d’un devin",
+    "Sur une prophétie connue à Makkah",
+    "Sur les qualités et la conduite de son époux"
+   ],
+   "answer": 3,
+   "explain": "Elle énumère sa bonté : liens de parenté, aide aux faibles, hospitalité."
+  }
+ ],
+ "waraqah_meeting": [
+  {
+   "q": "À quel prophète Waraqa compare-t-il la révélation reçue ?",
+   "options": [
+    "Abraham",
+    "Jésus",
+    "Moïse",
+    "Noé"
+   ],
+   "answer": 2,
+   "explain": "« C’est le Nâmûs qu’Allah a envoyé à Moïse. »"
+  },
+  {
+   "q": "Qu’annonce Waraqa au Prophète ﷺ ?",
+   "options": [
+    "Qu’il deviendra roi",
+    "Qu’il voyagera en Syrie",
+    "Que Quraysh le suivra",
+    "Que son peuple le chassera"
+   ],
+   "answer": 3,
+   "explain": "« Aucun homme n’est venu avec ce que tu apportes sans être combattu. »"
+  }
+ ],
+ "first_believers": [
+  {
+   "q": "Qui est le premier homme adulte à croire en dehors de la maison du Prophète ﷺ ?",
+   "options": [
+    "ʿUthmân",
+    "Abû Bakr",
+    "ʿUmar ibn al-Khattâb",
+    "Hamza"
+   ],
+   "answer": 1,
+   "explain": "Abû Bakr accepte sans hésiter et invite à son tour plusieurs amis."
+  },
+  {
+   "q": "Lequel de ces compagnons est entré en islam par l’intermédiaire d’Abû Bakr ?",
+   "options": [
+    "ʿAlî ibn Abî Tâlib",
+    "ʿUthmân ibn ʿAffân",
+    "Bilâl",
+    "Zayd ibn Hâritha"
+   ],
+   "answer": 1,
+   "explain": "Abû Bakr invite notamment ʿUthmân, az-Zubayr, ʿAbd ar-Rahmân ibn ʿAwf, Saʿd et Talha."
+  }
+ ],
+ "first_prayers": [
+  {
+   "q": "Que dit Abû Tâlib à ʿAlî après les avoir surpris en prière ?",
+   "options": [
+    "De rester avec son cousin, qui n’appelle qu’au bien",
+    "De cesser immédiatement",
+    "De prévenir Quraysh",
+    "De prier à la Kaʿba"
+   ],
+   "answer": 0,
+   "explain": "Sans adopter la nouvelle religion, Abû Tâlib encourage son fils à suivre le Prophète ﷺ."
+  }
+ ],
+ "fatrah": [
+  {
+   "q": "Quel ordre principal est donné au début de la sourate Al-Muddaththir ?",
+   "options": [
+    "Jeûner",
+    "Émigrer",
+    "Prier cinq fois par jour",
+    "Se lever et avertir"
+   ],
+   "answer": 3,
+   "explain": "« Lève-toi et avertis ! » (74:2) ouvre la période de la prédication."
+  },
+  {
+   "q": "Où le Prophète ﷺ voit-il l’ange lors de son retour ?",
+   "options": [
+    "Chez Khadîja",
+    "Dans la grotte de Hirâ’",
+    "Assis entre le ciel et la terre",
+    "Devant la Kaʿba"
+   ],
+   "answer": 2,
+   "explain": "Selon Jâbir, l’ange était assis sur un siège entre le ciel et la terre."
+  }
+ ],
+ "secret_preaching": [
+  {
+   "q": "Combien de temps dure environ l’appel discret ?",
+   "options": [
+    "Jusqu’à la Hijra",
+    "Dix ans",
+    "Environ trois ans",
+    "Quelques semaines"
+   ],
+   "answer": 2,
+   "explain": "Les biographes parlent d’environ trois ans avant la prédication publique."
+  }
+ ],
+ "dar_arqam": [
+  {
+   "q": "Près de quel lieu se trouve la maison d’al-Arqam ?",
+   "options": [
+    "Le puits de Zamzam",
+    "Le mont Thawr",
+    "La grotte de Hirâ’",
+    "La colline de Safâ"
+   ],
+   "answer": 3,
+   "explain": "Sa proximité avec Safâ permettait de s’y rendre sans attirer l’attention."
+  },
+  {
+   "q": "À quel clan appartient al-Arqam ?",
+   "options": [
+    "Banû Zuhra",
+    "Banû Umayya",
+    "Banû Hâshim",
+    "Banû Makhzûm"
+   ],
+   "answer": 3,
+   "explain": "Al-Arqam est un Makhzûmite, clan auquel appartient aussi Abû Jahl."
+  }
+ ],
+ "warn_kin": [
+  {
+   "q": "Quel principe ressort de l’appel adressé à Fâtima et aux proches ?",
+   "options": [
+    "Chacun est responsable de lui-même devant Allah",
+    "La famille du Prophète ﷺ est sauvée d’office",
+    "La richesse protège du châtiment",
+    "Seuls les Hâshimites sont concernés"
+   ],
+   "answer": 0,
+   "explain": "« Je ne te serai d’aucune utilité auprès d’Allah », dit-il même à sa fille."
+  }
+ ],
+ "safa_call": [
+  {
+   "q": "Que répond Quraysh quand le Prophète ﷺ demande s’ils le croiraient ?",
+   "options": [
+    "Qu’ils ne croient personne",
+    "Qu’il est un poète",
+    "Qu’ils doivent vérifier",
+    "Qu’ils ne l’ont jamais connu que véridique"
+   ],
+   "answer": 3,
+   "explain": "Leur réponse rappelle sa réputation d’honnêteté avant la révélation."
+  },
+  {
+   "q": "Quelle sourate est révélée après la réaction d’Abû Lahab ?",
+   "options": [
+    "Al-Masad",
+    "Al-Ikhlâs",
+    "Al-Kâfirûn",
+    "Al-Fîl"
+   ],
+   "answer": 0,
+   "explain": "« Que périssent les deux mains d’Abû Lahab… » (sourate 111)."
+  }
+ ],
+ "quraysh_accusations": [
+  {
+   "q": "Quelle accusation les chefs de Quraysh retiennent-ils finalement ?",
+   "options": [
+    "Devin",
+    "Poète",
+    "Sorcier qui sépare les familles",
+    "Fou"
+   ],
+   "answer": 2,
+   "explain": "Faute de mieux, ils disent qu’il sépare l’homme de son père, de son frère et de son épouse."
+  }
+ ],
+ "abu_talib_protection": [
+  {
+   "q": "Quel membre des Banû Hâshim refuse de se joindre à la protection du Prophète ﷺ ?",
+   "options": [
+    "Abû Lahab",
+    "ʿAlî",
+    "Hamza",
+    "al-ʿAbbâs"
+   ],
+   "answer": 0,
+   "explain": "Abû Lahab se range du côté de Quraysh contre son neveu."
+  }
+ ],
+ "weak_persecuted": [
+  {
+   "q": "Que répète Bilâl sous la torture ?",
+   "options": [
+    "« Subhân Allah »",
+    "« Lâ ilâha illâ Allah »",
+    "« Allahu akbar »",
+    "« Ahad, Ahad »"
+   ],
+   "answer": 3,
+   "explain": "« Un, Un » : il affirme l’unicité de Dieu face à ceux qui veulent lui faire adorer les idoles."
+  },
+  {
+   "q": "Qui achète et affranchit Bilâl ?",
+   "options": [
+    "Hamza",
+    "ʿUthmân",
+    "ʿUmar",
+    "Abû Bakr"
+   ],
+   "answer": 3,
+   "explain": "Abû Bakr consacre une partie de sa fortune à libérer des esclaves persécutés."
+  }
+ ],
+ "quraysh_pressure": [
+  {
+   "q": "Que dit le Prophète ﷺ qu’il refuserait, même si on lui mettait dans les mains ?",
+   "options": [
+    "Les clés de la Kaʿba",
+    "Le soleil et la lune",
+    "De l’or et de l’argent",
+    "Le royaume de Syrie"
+   ],
+   "answer": 1,
+   "explain": "Selon Ibn Ishâq : « même s’ils plaçaient le soleil dans ma main droite et la lune dans ma main gauche »."
+  }
+ ],
+ "compromise_offer": [
+  {
+   "q": "Quelle sourate répond à la proposition de partager le culte ?",
+   "options": [
+    "An-Nasr",
+    "Al-Fâtiha",
+    "Al-Falaq",
+    "Al-Kâfirûn"
+   ],
+   "answer": 3,
+   "explain": "« À vous votre religion, et à moi la mienne » (109:6)."
+  }
+ ],
+ "uqbah_abu_bakr": [
+  {
+   "q": "Que fait ʿUqba ibn Abî Muʿayt pendant la prière du Prophète ﷺ ?",
+   "options": [
+    "Il renverse la Kaʿba",
+    "Il l’insulte de loin",
+    "Il l’étrangle avec son vêtement",
+    "Il lui jette des pierres"
+   ],
+   "answer": 2,
+   "explain": "Il lui passe son vêtement autour du cou et serre violemment (Bukhari 3678)."
+  }
+ ],
+ "hamzah_islam": [
+  {
+   "q": "Avec quoi Hamza frappe-t-il Abû Jahl ?",
+   "options": [
+    "Son arc",
+    "Son épée",
+    "Un bâton de berger",
+    "Une pierre"
+   ],
+   "answer": 0,
+   "explain": "Il rentre de la chasse, son arc à l’épaule, et frappe Abû Jahl devant les notables."
+  }
+ ],
+ "umar_islam": [
+  {
+   "q": "Quelle sourate ʿUmar lit-il chez sa sœur ?",
+   "options": [
+    "Tâ-Hâ",
+    "Maryam",
+    "Al-Baqara",
+    "Yâ-Sîn"
+   ],
+   "answer": 0,
+   "explain": "Le début de la sourate Tâ-Hâ le bouleverse et le décide à rejoindre le Prophète ﷺ."
+  },
+  {
+   "q": "Qui révèle à ʿUmar que sa sœur est musulmane ?",
+   "options": [
+    "Abû Jahl",
+    "Saʿîd ibn Zayd",
+    "Hamza",
+    "Nuʿaym ibn ʿAbd Allâh"
+   ],
+   "answer": 3,
+   "explain": "Nuʿaym détourne ʿUmar vers sa propre famille pour protéger le Prophète ﷺ."
+  }
+ ],
+ "first_habasha": [
+  {
+   "q": "Pourquoi le Prophète ﷺ choisit-il l’Abyssinie ?",
+   "options": [
+    "Pour y commercer",
+    "Pour y conquérir des terres",
+    "Parce que sa famille y vit",
+    "Parce que son roi ne laisse personne être opprimé"
+   ],
+   "answer": 3,
+   "explain": "« Il y a là-bas un roi auprès de qui personne n’est opprimé. »"
+  },
+  {
+   "q": "Quelle fille du Prophète ﷺ fait partie des premiers émigrés ?",
+   "options": [
+    "Ruqayya",
+    "Umm Kulthûm",
+    "Fâtima",
+    "Zaynab"
+   ],
+   "answer": 0,
+   "explain": "Ruqayya part avec son époux ʿUthmân ibn ʿAffân."
+  }
+ ],
+ "second_habasha": [
+  {
+   "q": "Qui conduit la seconde migration vers l’Abyssinie ?",
+   "options": [
+    "ʿUthmân ibn ʿAffân",
+    "Jaʿfar ibn Abî Tâlib",
+    "Abû Bakr",
+    "Musʿab ibn ʿUmayr"
+   ],
+   "answer": 1,
+   "explain": "Jaʿfar, frère de ʿAlî, mène ce groupe d’une centaine de personnes."
+  }
+ ],
+ "najashi_audience": [
+  {
+   "q": "Quelle sourate Jaʿfar récite-t-il devant le Négus ?",
+   "options": [
+    "Yûsuf",
+    "Maryam",
+    "Al-Fâtiha",
+    "Âl ʿImrân"
+   ],
+   "answer": 1,
+   "explain": "Le début de la sourate Maryam, qui parle de Jean et de Jésus, fait pleurer le roi."
+  },
+  {
+   "q": "Qui est envoyé par Quraysh pour faire renvoyer les musulmans ?",
+   "options": [
+    "Abû Sufyân",
+    "ʿAmr ibn al-ʿÂs",
+    "Abû Jahl",
+    "Khâlid ibn al-Walîd"
+   ],
+   "answer": 1,
+   "explain": "ʿAmr ibn al-ʿÂs, accompagné de ʿAbd Allâh ibn Abî Rabîʿa, apporte des cadeaux au roi."
+  }
+ ],
+ "boycott": [
+  {
+   "q": "Où sont confinés les clans boycottés ?",
+   "options": [
+    "À Tâ’if",
+    "Près du mont Thawr",
+    "Dans le vallon d’Abû Tâlib",
+    "Dans la maison d’al-Arqam"
+   ],
+   "answer": 2,
+   "explain": "Les Banû Hâshim et les Banû al-Muttalib se retirent dans le shiʿb d’Abû Tâlib."
+  },
+  {
+   "q": "Qu’interdit le pacte de boycott ?",
+   "options": [
+    "Le mariage et le commerce avec les deux clans",
+    "Le voyage en Syrie",
+    "La prière à la Kaʿba",
+    "Le pèlerinage"
+   ],
+   "answer": 0,
+   "explain": "Ni mariage, ni vente, ni achat tant que Muhammad ﷺ n’est pas livré."
+  }
+ ],
+ "year_sorrow": [
+  {
+   "q": "Quels sont les deux décès qui marquent « l’année de la tristesse » ?",
+   "options": [
+    "Hamza et Jaʿfar",
+    "Sumayya et Yâsir",
+    "Âmina et ʿAbd al-Muttalib",
+    "Abû Tâlib et Khadîja"
+   ],
+   "answer": 3,
+   "explain": "Le Prophète ﷺ perd son oncle protecteur, puis son épouse, à peu de temps d’intervalle."
+  }
+ ],
+ "tribes_presentation": [
+  {
+   "q": "Quelle condition les Banû ʿÂmir posent-ils à leur soutien ?",
+   "options": [
+    "Garder leurs idoles",
+    "Hériter du pouvoir après lui",
+    "Être exemptés de prière",
+    "Recevoir de l’argent"
+   ],
+   "answer": 1,
+   "explain": "Il refuse : l’affaire appartient à Allah, qui la confie à qui Il veut."
+  }
+ ],
+ "taif_trip": [
+  {
+   "q": "Que répond le Prophète ﷺ à l’ange qui propose d’écraser Tâ’if ?",
+   "options": [
+    "Qu’il accepte",
+    "Qu’il reviendra les combattre",
+    "Qu’il faut attendre un an",
+    "Qu’il espère que leurs descendants adoreront Allah"
+   ],
+   "answer": 3,
+   "explain": "Il refuse le châtiment et espère la foi de leur descendance (Bukhari 3231)."
+  },
+  {
+   "q": "Qui accompagne le Prophète ﷺ à Tâ’if ?",
+   "options": [
+    "ʿAlî",
+    "Zayd ibn Hâritha",
+    "Abû Bakr",
+    "Bilâl"
+   ],
+   "answer": 1,
+   "explain": "Zayd, son fils adoptif, tente de le protéger des pierres."
+  }
+ ],
+ "mutim_protection": [
+  {
+   "q": "Qui accepte de protéger le Prophète ﷺ à son retour de Tâ’if ?",
+   "options": [
+    "al-Mutʿim ibn ʿAdî",
+    "al-Akhnas ibn Sharîq",
+    "Abû Sufyân",
+    "Suhayl ibn ʿAmr"
+   ],
+   "answer": 0,
+   "explain": "Après deux refus, al-Mutʿim accepte et fait escorter le Prophète ﷺ par ses fils."
+  }
+ ],
+ "isra_miraj": [
+  {
+   "q": "De quel lieu à quel lieu se fait le voyage nocturne (Isrâ’) ?",
+   "options": [
+    "De Makkah à Médine",
+    "De Makkah à Tâ’if",
+    "De la Mosquée sacrée à la Mosquée lointaine",
+    "De Médine à Jérusalem"
+   ],
+   "answer": 2,
+   "explain": "Le verset 17:1 nomme la Mosquée sacrée (Makkah) et la Mosquée lointaine (Jérusalem)."
+  },
+  {
+   "q": "Quel prophète le Prophète ﷺ rencontre-t-il au septième ciel, selon les hadiths ?",
+   "options": [
+    "Adam",
+    "Jésus",
+    "Abraham",
+    "Moïse"
+   ],
+   "answer": 2,
+   "explain": "Abraham est rencontré au septième ciel, adossé à la Maison peuplée."
+  }
+ ],
+ "five_prayers": [
+  {
+   "q": "Quel prophète conseille de demander un allègement du nombre de prières ?",
+   "options": [
+    "Moïse",
+    "Abraham",
+    "Aaron",
+    "Jésus"
+   ],
+   "answer": 0,
+   "explain": "Moïse, qui connaît les difficultés de son peuple, l’engage à retourner demander un allègement."
+  },
+  {
+   "q": "Combien de prières étaient prescrites au départ ?",
+   "options": [
+    "Vingt",
+    "Cinquante",
+    "Cent",
+    "Dix"
+   ],
+   "answer": 1,
+   "explain": "Cinquante, réduites à cinq qui gardent la récompense de cinquante."
+  }
+ ],
+ "isra_reaction": [
+  {
+   "q": "Quel surnom Abû Bakr reçoit-il après cet épisode ?",
+   "options": [
+    "As-Siddîq",
+    "Al-Fârûq",
+    "Dhû an-Nûrayn",
+    "Al-Amîn"
+   ],
+   "answer": 0,
+   "explain": "As-Siddîq, « celui qui confirme la vérité », pour avoir cru sans hésiter."
+  }
+ ],
+ "khazraj_meeting": [
+  {
+   "q": "Combien d’hommes de Yathrib rencontrent le Prophète ﷺ cette première fois ?",
+   "options": [
+    "Douze",
+    "Six",
+    "Soixante-treize",
+    "Deux"
+   ],
+   "answer": 1,
+   "explain": "Six hommes des Khazraj embrassent l’islam et promettent de revenir."
+  }
+ ],
+ "first_aqabah": [
+  {
+   "q": "Pourquoi le premier serment de ʿAqaba est-il appelé « serment des femmes » ?",
+   "options": [
+    "Parce qu’il concernait le mariage",
+    "Parce que seules des femmes y participaient",
+    "Parce qu’il a eu lieu chez Khadîja",
+    "Parce qu’il reprend les termes du serment des croyantes, sans engagement militaire"
+   ],
+   "answer": 3,
+   "explain": "Ses clauses correspondent au verset 60:12 et ne comportent pas d’engagement de combat."
+  }
+ ],
+ "musab_madinah": [
+  {
+   "q": "Que propose Musʿab à Usayd venu le chasser ?",
+   "options": [
+    "De quitter la ville ensemble",
+    "De lui offrir de l’argent",
+    "De se battre",
+    "De s’asseoir et d’écouter"
+   ],
+   "answer": 3,
+   "explain": "« Assieds-toi et écoute ; si cela te plaît, accepte, sinon nous cesserons. »"
+  },
+  {
+   "q": "Quel chef entraîne tout son clan dans l’islam ?",
+   "options": [
+    "Abû Ayyûb",
+    "Asʿad ibn Zurâra",
+    "ʿAbd Allâh ibn Ubayy",
+    "Saʿd ibn Muʿâdh"
+   ],
+   "answer": 3,
+   "explain": "Saʿd ibn Muʿâdh, chef des Banû ʿAbd al-Ashhal, est suivi par tout son clan."
+  }
+ ],
+ "second_aqabah": [
+  {
+   "q": "Quel oncle du Prophète ﷺ, non encore musulman, assiste au second serment ?",
+   "options": [
+    "al-ʿAbbâs",
+    "Abû Lahab",
+    "Hamza",
+    "Abû Tâlib"
+   ],
+   "answer": 0,
+   "explain": "Al-ʿAbbâs veut s’assurer que les gens de Yathrib tiendront parole."
+  },
+  {
+   "q": "Combien de représentants (nuqabâ’) sont désignés ?",
+   "options": [
+    "Soixante-treize",
+    "Quarante",
+    "Six",
+    "Douze"
+   ],
+   "answer": 3,
+   "explain": "Douze représentants : neuf des Khazraj et trois des Aws."
+  }
+ ],
+ "companions_migrate": [
+  {
+   "q": "Que laisse Suhayb ar-Rûmî à Quraysh pour pouvoir partir ?",
+   "options": [
+    "Son cheval",
+    "Ses enfants",
+    "Toute sa fortune",
+    "Sa maison"
+   ],
+   "answer": 2,
+   "explain": "Il abandonne ses biens en échange de sa liberté d’émigrer."
+  }
+ ],
+ "dar_nadwa_plot": [
+  {
+   "q": "Qui dort dans le lit du Prophète ﷺ la nuit de son départ ?",
+   "options": [
+    "Abû Bakr",
+    "Hamza",
+    "ʿAlî ibn Abî Tâlib",
+    "Zayd ibn Hâritha"
+   ],
+   "answer": 2,
+   "explain": "ʿAlî prend sa place, couvert de son manteau, et rendra ensuite les dépôts."
+  },
+  {
+   "q": "Pourquoi Abû Jahl veut-il un jeune homme de chaque clan ?",
+   "options": [
+    "Pour impressionner Yathrib",
+    "Pour que le sang soit réparti et que les Banû Hâshim ne puissent se venger",
+    "Pour obtenir une rançon",
+    "Pour aller plus vite"
+   ],
+   "answer": 1,
+   "explain": "Face à tous les clans, les Banû Hâshim ne pourraient pas réclamer vengeance."
+  }
+ ],
+ "thawr_cave": [
+  {
+   "q": "Pourquoi Asmâ’ est-elle surnommée « Dhât an-Nitâqayn » ?",
+   "options": [
+    "Elle fit deux voyages à la grotte",
+    "Elle portait deux colliers",
+    "Elle avait deux enfants",
+    "Elle coupa sa ceinture en deux pour attacher les provisions"
+   ],
+   "answer": 3,
+   "explain": "« Celle aux deux ceintures » : elle utilisa la moitié de la sienne pour attacher le sac."
+  },
+  {
+   "q": "Pourquoi se cachent-ils au mont Thawr, au sud de Makkah ?",
+   "options": [
+    "Parce que c’est un lieu sacré",
+    "Parce que c’est sur la route de Yathrib",
+    "Pour partir dans la direction opposée et tromper les poursuivants",
+    "Pour rejoindre le Yémen"
+   ],
+   "answer": 2,
+   "explain": "Yathrib est au nord ; se cacher au sud déjoue les recherches."
+  }
+ ],
+ "suraqah": [
+  {
+   "q": "Qu’arrive-t-il au cheval de Surâqa quand il s’approche ?",
+   "options": [
+    "Il refuse d’avancer à cause d’un serpent",
+    "Ses pattes s’enfoncent dans le sable",
+    "Il s’enfuit",
+    "Il se blesse sur une pierre"
+   ],
+   "answer": 1,
+   "explain": "Ses pattes s’enfoncent jusqu’aux genoux, à plusieurs reprises (Bukhari 3906)."
+  }
+ ],
+ "quba_arrival": [
+  {
+   "q": "Qu’a de particulier la mosquée de Qubâ’ ?",
+   "options": [
+    "C’est la première mosquée de l’islam",
+    "Elle a été construite après la mort du Prophète ﷺ",
+    "Elle se trouve à Makkah",
+    "Elle est la plus grande de Médine"
+   ],
+   "answer": 0,
+   "explain": "C’est la première mosquée fondée par le Prophète ﷺ, à son arrivée."
+  }
+ ],
+ "arrive_madinah": [
+  {
+   "q": "Comment le Prophète ﷺ choisit-il l’endroit où s’établir ?",
+   "options": [
+    "Il tire au sort",
+    "Il laisse sa chamelle choisir",
+    "Il choisit la maison du chef le plus puissant",
+    "Il retourne à Qubâ’"
+   ],
+   "answer": 1,
+   "explain": "« Laissez-la, elle est guidée » : il évite ainsi de privilégier un clan."
+  },
+  {
+   "q": "Chez qui le Prophète ﷺ loge-t-il à son arrivée ?",
+   "options": [
+    "Asʿad ibn Zurâra",
+    "Abû Ayyûb al-Ansârî",
+    "ʿAbd Allâh ibn Ubayy",
+    "Saʿd ibn Muʿâdh"
+   ],
+   "answer": 1,
+   "explain": "La maison d’Abû Ayyûb est la plus proche de l’endroit où la chamelle s’est agenouillée."
+  }
+ ],
+ "masjid_nabawi": [
+  {
+   "q": "Comment s’appelle l’auvent où logeaient les compagnons pauvres ?",
+   "options": [
+    "Le Hijr",
+    "La Suffa",
+    "Le Mihrab",
+    "Le Minbar"
+   ],
+   "answer": 1,
+   "explain": "Les « gens de la Suffa » vivaient dans la mosquée et se consacraient à l’apprentissage."
+  },
+  {
+   "q": "En quoi étaient faites les colonnes de la première mosquée ?",
+   "options": [
+    "En bois de cèdre",
+    "En pierre taillée",
+    "En marbre",
+    "En troncs de palmier"
+   ],
+   "answer": 3,
+   "explain": "Murs de briques crues, colonnes en troncs de palmier, toit en palmes."
+  }
+ ],
+ "muakhat": [
+  {
+   "q": "Que demande ʿAbd ar-Rahmân ibn ʿAwf à Saʿd ibn ar-Rabîʿ ?",
+   "options": [
+    "Le chemin du marché",
+    "La moitié de ses biens",
+    "Un champ de palmiers",
+    "Une maison"
+   ],
+   "answer": 0,
+   "explain": "Il refuse poliment les biens offerts et préfère gagner sa vie par le commerce."
+  }
+ ],
+ "madinah_charter": [
+  {
+   "q": "Selon la Sahîfa, à qui sont soumis les différends graves ?",
+   "options": [
+    "À un conseil de Quraysh",
+    "Au chef des Aws",
+    "Aux rabbins",
+    "À Allah et à Son Messager"
+   ],
+   "answer": 3,
+   "explain": "Le texte fait du Prophète ﷺ l’arbitre des litiges entre les groupes de la ville."
+  }
+ ],
+ "adhan": [
+  {
+   "q": "Qui voit en rêve les paroles de l’adhân ?",
+   "options": [
+    "Bilâl",
+    "ʿAbd Allâh ibn Zayd",
+    "Abû Bakr",
+    "ʿAlî"
+   ],
+   "answer": 1,
+   "explain": "ʿAbd Allâh ibn Zayd rapporte son rêve, et ʿUmar avait vu la même chose."
+  },
+  {
+   "q": "Pourquoi le Prophète ﷺ choisit-il Bilâl pour l’appel ?",
+   "options": [
+    "Il habitait près de la mosquée",
+    "Sa voix portait plus loin",
+    "Il était le plus âgé",
+    "Il connaissait le Coran par cœur"
+   ],
+   "answer": 1,
+   "explain": "« Enseigne-la à Bilâl, sa voix porte plus que la tienne. »"
+  }
+ ],
+ "qibla_change": [
+  {
+   "q": "Vers quelle direction les musulmans priaient-ils avant ce changement ?",
+   "options": [
+    "La Kaʿba",
+    "Damas",
+    "Médine",
+    "Jérusalem"
+   ],
+   "answer": 3,
+   "explain": "Ils priaient vers Jérusalem pendant seize ou dix-sept mois après la Hijra."
+  },
+  {
+   "q": "Pourquoi une mosquée est-elle dite « des deux qiblas » ?",
+   "options": [
+    "Elle fut construite en deux fois",
+    "Elle a deux minarets",
+    "Elle fait face à deux villes",
+    "Des fidèles y changèrent de direction pendant la prière"
+   ],
+   "answer": 3,
+   "explain": "La tradition y place des fidèles qui se tournèrent vers la Kaʿba en pleine prière."
+  }
+ ],
+ "ramadan_fasting": [
+  {
+   "q": "Quel jeûne devient facultatif après la prescription du Ramadan ?",
+   "options": [
+    "Le jeûne de ʿArafa",
+    "Le jeûne du lundi",
+    "Le jeûne de ʿÂshûrâ’",
+    "Le jeûne de Shaʿbân"
+   ],
+   "answer": 2,
+   "explain": "ʿÂ’isha rapporte que chacun pouvait ensuite jeûner ʿÂshûrâ’ ou non (Bukhari 2001)."
+  }
+ ],
+ "badr": [
+  {
+   "q": "Quel compagnon conseille de s’installer près des puits de Badr ?",
+   "options": [
+    "ʿUmar",
+    "al-Hubâb ibn al-Mundhir",
+    "Abû Bakr",
+    "Saʿd ibn Muʿâdh"
+   ],
+   "answer": 1,
+   "explain": "Al-Hubâb propose de contrôler les points d’eau, et le Prophète ﷺ accepte son avis."
+  },
+  {
+   "q": "Comment certains prisonniers de Badr obtiennent-ils leur liberté ?",
+   "options": [
+    "En se convertissant",
+    "En s’engageant dans l’armée",
+    "En apprenant à lire à dix enfants de Médine",
+    "En s’enfuyant"
+   ],
+   "answer": 2,
+   "explain": "Ceux qui savaient écrire pouvaient payer leur rançon par l’enseignement."
+  }
+ ],
+ "banu_qaynuqa": [
+  {
+   "q": "Qui intercède en faveur des Banû Qaynuqâʿ ?",
+   "options": [
+    "Huyayy ibn Akhtab",
+    "Abû Bakr",
+    "ʿAbd Allâh ibn Ubayy",
+    "Saʿd ibn Muʿâdh"
+   ],
+   "answer": 2,
+   "explain": "Leur ancien allié khazrajite obtient qu’ils partent avec leurs biens."
+  }
+ ],
+ "uhud": [
+  {
+   "q": "Quelle erreur retourne la bataille d’Uhud ?",
+   "options": [
+    "Une trahison de Thaqîf",
+    "L’arrivée de renforts mecquois",
+    "Les archers quittent leur poste pour le butin",
+    "Un manque d’eau"
+   ],
+   "answer": 2,
+   "explain": "La brèche laissée par les archers permet à Khâlid ibn al-Walîd d’attaquer par l’arrière."
+  },
+  {
+   "q": "Qui commande la cavalerie mecquoise qui contourne les musulmans ?",
+   "options": [
+    "Abû Sufyân",
+    "Ikrima ibn Abî Jahl",
+    "ʿAmr ibn al-ʿÂs",
+    "Khâlid ibn al-Walîd"
+   ],
+   "answer": 3,
+   "explain": "Khâlid, encore adversaire, deviendra plus tard un grand général musulman."
+  }
+ ],
+ "banu_nadir": [
+  {
+   "q": "Quelle sourate est consacrée à l’épisode des Banû an-Nadîr ?",
+   "options": [
+    "Al-Anfâl",
+    "Al-Ahzâb",
+    "Al-Hashr",
+    "Al-Fath"
+   ],
+   "answer": 2,
+   "explain": "La sourate Al-Hashr (59), « le rassemblement », évoque leur départ."
+  },
+  {
+   "q": "Où la plupart des Banû an-Nadîr s’installent-ils ?",
+   "options": [
+    "En Syrie",
+    "À Khaybar",
+    "Au Yémen",
+    "À Makkah"
+   ],
+   "answer": 1,
+   "explain": "Khaybar, oasis fortifiée au nord de Médine, deviendra un centre d’opposition."
+  }
+ ],
+ "khandaq": [
+  {
+   "q": "Qui propose de creuser un fossé autour de Médine ?",
+   "options": [
+    "Salmân le Perse",
+    "ʿAlî",
+    "Saʿd ibn Muʿâdh",
+    "ʿUmar"
+   ],
+   "answer": 0,
+   "explain": "Salmân connaissait cette technique défensive utilisée en Perse."
+  },
+  {
+   "q": "Qu’est-ce qui fait finalement lever le siège ?",
+   "options": [
+    "Le vent glacial et la discorde entre alliés",
+    "Un traité de paix",
+    "L’arrivée de renforts d’Abyssinie",
+    "Une victoire en bataille rangée"
+   ],
+   "answer": 0,
+   "explain": "Le Coran évoque « un vent et des armées que vous ne voyiez pas » (33:9)."
+  }
+ ],
+ "banu_qurayza": [
+  {
+   "q": "À qui les Banû Qurayza acceptent-ils de soumettre leur sort ?",
+   "options": [
+    "À ʿAbd Allâh ibn Ubayy",
+    "Au Prophète ﷺ directement",
+    "À Saʿd ibn Muʿâdh, chef des Aws",
+    "À Abû Bakr"
+   ],
+   "answer": 2,
+   "explain": "Ils choisissent leur ancien allié aws, espérant sa clémence."
+  }
+ ],
+ "banu_mustaliq": [
+  {
+   "q": "Pourquoi les compagnons libèrent-ils les captifs des Banû al-Mustaliq ?",
+   "options": [
+    "Parce que la tribu s’est convertie avant la bataille",
+    "Parce que le Prophète ﷺ a épousé Juwayriya, fille de leur chef",
+    "Contre une rançon",
+    "Sur ordre de ʿUmar"
+   ],
+   "answer": 1,
+   "explain": "Ils ne veulent pas garder captifs les alliés par mariage du Prophète ﷺ."
+  },
+  {
+   "q": "Quelle sourate innocente ʿÂ’isha de la calomnie ?",
+   "options": [
+    "Maryam",
+    "An-Nisâ’",
+    "An-Nûr",
+    "Al-Ahzâb"
+   ],
+   "answer": 2,
+   "explain": "Les versets 24:11-20 la disculpent et condamnent la diffamation."
+  }
+ ],
+ "dhat_riqa": [
+  {
+   "q": "D’où vient le nom « Dhât ar-Riqâʿ » ?",
+   "options": [
+    "D’un arbre de la région",
+    "D’une montagne tachetée",
+    "Des drapeaux rapiécés",
+    "Des lambeaux de tissu autour des pieds blessés"
+   ],
+   "answer": 3,
+   "explain": "Selon Abû Mûsâ, ils enveloppaient leurs pieds de lambeaux (Muslim 1816)."
+  },
+  {
+   "q": "Quelle prière particulière est accomplie lors de cette expédition ?",
+   "options": [
+    "La prière de la pluie",
+    "La prière de la peur",
+    "La prière de l’éclipse",
+    "La prière funéraire"
+   ],
+   "answer": 1,
+   "explain": "Les combattants prient en groupes qui se relaient face à l’ennemi (4:102)."
+  }
+ ],
+ "ridwan": [
+  {
+   "q": "Quelle rumeur provoque le serment de Ridwân ?",
+   "options": [
+    "Que Quraysh marche sur Médine",
+    "Que le Prophète ﷺ est malade",
+    "Que la Kaʿba a été détruite",
+    "Que ʿUthmân a été tué à Makkah"
+   ],
+   "answer": 3,
+   "explain": "ʿUthmân tardant à revenir, on le croit tué, et les compagnons jurent de ne pas fuir."
+  },
+  {
+   "q": "Comment le Prophète ﷺ inclut-il ʿUthmân absent dans le serment ?",
+   "options": [
+    "Il envoie un messager",
+    "Il pose sa main droite sur sa main gauche pour lui",
+    "Il attend son retour",
+    "Il l’exclut du serment"
+   ],
+   "answer": 1,
+   "explain": "« Ceci est pour ʿUthmân », dit-il en joignant ses mains."
+  }
+ ],
+ "hudaybiyyah": [
+  {
+   "q": "Quelle formule Suhayl refuse-t-il de voir écrite ?",
+   "options": [
+    "La durée de la trêve",
+    "« Muhammad, Messager d’Allah »",
+    "Le nom de Quraysh",
+    "La date du traité"
+   ],
+   "answer": 1,
+   "explain": "Suhayl objecte que s’ils le reconnaissaient comme Messager, ils ne l’auraient pas combattu."
+  },
+  {
+   "q": "Qui conseille au Prophète ﷺ de se raser le premier ?",
+   "options": [
+    "ʿAlî",
+    "Abû Bakr",
+    "ʿUthmân",
+    "Umm Salama"
+   ],
+   "answer": 3,
+   "explain": "En le voyant faire, les compagnons hésitants le suivent tous."
+  }
+ ],
+ "letters_rulers": [
+  {
+   "q": "Qui Héraclius interroge-t-il sur le Prophète ﷺ ?",
+   "options": [
+    "Dihya al-Kalbî",
+    "Un moine de Bosra",
+    "Jaʿfar ibn Abî Tâlib",
+    "Abû Sufyân"
+   ],
+   "answer": 3,
+   "explain": "Abû Sufyân, alors en Syrie, répond sans oser mentir (Bukhari 7)."
+  },
+  {
+   "q": "Que fait Chosroès de la lettre ?",
+   "options": [
+    "Il la garde précieusement",
+    "Il l’envoie à Héraclius",
+    "Il y répond favorablement",
+    "Il la déchire"
+   ],
+   "answer": 3,
+   "explain": "Le Prophète ﷺ annonce alors que son royaume sera déchiré."
+  }
+ ],
+ "khaybar": [
+  {
+   "q": "À qui le Prophète ﷺ remet-il l’étendard à Khaybar ?",
+   "options": [
+    "Abû Bakr",
+    "ʿAlî",
+    "ʿUmar",
+    "Khâlid ibn al-Walîd"
+   ],
+   "answer": 1,
+   "explain": "Il soigne les yeux de ʿAlî et lui confie l’étendard (Bukhari 4210)."
+  },
+  {
+   "q": "Quel accord est conclu avec les habitants de Khaybar ?",
+   "options": [
+    "Ils rejoignent l’armée",
+    "Ils cultivent leurs terres contre la moitié des récoltes",
+    "Ils paient une rançon unique",
+    "Ils doivent partir"
+   ],
+   "answer": 1,
+   "explain": "Ce métayage leur permet de rester sur leurs terres."
+  }
+ ],
+ "wadi_al_qura": [
+  {
+   "q": "Pourquoi le Prophète ﷺ dit-il que le manteau de Midʿam « brûle sur lui » ?",
+   "options": [
+    "Il était en soie",
+    "Il l’avait pris dans le butin avant le partage",
+    "Il appartenait à un ennemi",
+    "Il l’avait acheté trop cher"
+   ],
+   "answer": 1,
+   "explain": "Le récit souligne la gravité du vol dans le bien commun (Bukhari 4234)."
+  }
+ ],
+ "mutah": [
+  {
+   "q": "Dans quel ordre les commandants sont-ils désignés à Muʾta ?",
+   "options": [
+    "ʿAlî, Jaʿfar, Zayd",
+    "Zayd, Jaʿfar, ʿAbd Allâh ibn Rawâha",
+    "Khâlid, Zayd, Jaʿfar",
+    "Jaʿfar, Zayd, Khâlid"
+   ],
+   "answer": 1,
+   "explain": "Le Prophète ﷺ fixe lui-même cette succession (Bukhari 4261)."
+  },
+  {
+   "q": "Quel surnom Khâlid ibn al-Walîd reçoit-il ?",
+   "options": [
+    "Une épée parmi les épées d’Allah",
+    "Le second des deux",
+    "Celui qui vole",
+    "Le lion d’Allah"
+   ],
+   "answer": 0,
+   "explain": "Le surnom salue la retraite qu’il réussit à Muʾta."
+  }
+ ],
+ "fath_makkah": [
+  {
+   "q": "Quel verset le Prophète ﷺ récite-t-il en renversant les idoles ?",
+   "options": [
+    "« La vérité est venue et l’erreur a disparu »",
+    "« Dis : Il est Allah, Unique »",
+    "« Nous t’avons accordé une victoire éclatante »",
+    "« Lis, au nom de ton Seigneur »"
+   ],
+   "answer": 0,
+   "explain": "Le verset 17:81 accompagne la destruction des idoles (Bukhari 4287)."
+  },
+  {
+   "q": "Qu’est-ce qui provoque la marche sur Makkah ?",
+   "options": [
+    "La rupture de la trêve de Hudaybiyya par des alliés de Quraysh",
+    "Un appel des Khuzâʿa à émigrer",
+    "Une attaque de Quraysh contre Médine",
+    "Le meurtre d’un messager"
+   ],
+   "answer": 0,
+   "explain": "Les Banû Bakr, alliés de Quraysh, attaquent les Khuzâʿa, alliés des musulmans."
+  }
+ ],
+ "hunayn": [
+  {
+   "q": "Quelle leçon le Coran tire-t-il de Hunayn ?",
+   "options": [
+    "Le grand nombre ne suffit pas à vaincre",
+    "Il faut éviter les vallées",
+    "Il faut toujours attaquer à l’aube",
+    "Les alliances sont inutiles"
+   ],
+   "answer": 0,
+   "explain": "« Quand votre grand nombre vous émerveillait et ne vous servit à rien » (9:25)."
+  },
+  {
+   "q": "Qui rappelle les compagnons dispersés par sa voix puissante ?",
+   "options": [
+    "Abû Sufyân",
+    "Bilâl",
+    "al-ʿAbbâs",
+    "ʿUmar"
+   ],
+   "answer": 2,
+   "explain": "Al-ʿAbbâs appelle les compagnons de l’arbre et les Ansâr, qui reviennent."
+  }
+ ],
+ "siege_taif": [
+  {
+   "q": "Quelle invocation le Prophète ﷺ fait-il pour Thaqîf ?",
+   "options": [
+    "Il les maudit",
+    "Il demande leur défaite",
+    "« Ô Allah, guide Thaqîf »",
+    "Il ne dit rien"
+   ],
+   "answer": 2,
+   "explain": "Prié de les maudire, il demande au contraire leur guidance."
+  },
+  {
+   "q": "Que dit le Prophète ﷺ aux Ansâr, déçus par le partage du butin ?",
+   "options": [
+    "Qu’ils recevront davantage plus tard",
+    "Qu’ils doivent obéir sans discuter",
+    "Qu’ils ont mal combattu",
+    "Qu’ils repartent avec le Messager d’Allah"
+   ],
+   "answer": 3,
+   "explain": "Les autres repartent avec des troupeaux, eux avec le Prophète ﷺ."
+  }
+ ],
+ "tabuk": [
+  {
+   "q": "Pourquoi Kaʿb ibn Mâlik est-il finalement pardonné ?",
+   "options": [
+    "Il a dit la vérité au lieu d’inventer une excuse",
+    "Il a rejoint l’armée en route",
+    "Il a payé une amende",
+    "Il a émigré"
+   ],
+   "answer": 0,
+   "explain": "Sa sincérité, après cinquante jours d’épreuve, lui vaut le pardon annoncé par le Coran (9:118)."
+  },
+  {
+   "q": "Comment surnomme-t-on l’armée de Tabuk ?",
+   "options": [
+    "L’armée des coalisés",
+    "L’armée de la victoire",
+    "L’armée de la difficulté",
+    "L’armée de l’arbre"
+   ],
+   "answer": 2,
+   "explain": "Chaleur, distance et manque de montures en font « l’armée de la difficulté »."
+  }
+ ],
+ "najashi_funeral": [
+  {
+   "q": "Combien de takbîr le Prophète ﷺ prononce-t-il dans cette prière funéraire ?",
+   "options": [
+    "Quatre",
+    "Trois",
+    "Deux",
+    "Cinq"
+   ],
+   "answer": 0,
+   "explain": "Il prononce quatre takbîr, comme dans la prière funéraire habituelle (Bukhari 1245)."
+  }
+ ],
+ "delegations": [
+  {
+   "q": "Quelle sourate décrit les gens entrant « en foule » dans la religion d’Allah ?",
+   "options": [
+    "Al-Fath",
+    "Al-ʿAsr",
+    "An-Nasr",
+    "Al-Kawthar"
+   ],
+   "answer": 2,
+   "explain": "« Quand vient le secours d’Allah ainsi que la victoire… » (110:1-2)."
+  },
+  {
+   "q": "Avec quelle délégation le Prophète ﷺ propose-t-il l’invocation mutuelle (mubâhala) ?",
+   "options": [
+    "Les Banû Tamîm",
+    "Les Banû Hanîfa",
+    "Les chrétiens de Najrân",
+    "Thaqîf"
+   ],
+   "answer": 2,
+   "explain": "Après un débat sur Jésus, les chrétiens de Najrân préfèrent un accord."
+  }
+ ],
+ "delegation_thaqif": [
+  {
+   "q": "Quelle demande de Thaqîf le Prophète ﷺ refuse-t-il catégoriquement ?",
+   "options": [
+    "Ne pas détruire l’idole eux-mêmes",
+    "Garder leurs terres",
+    "Rentrer chez eux",
+    "Être dispensés de la prière"
+   ],
+   "answer": 3,
+   "explain": "« Il n’y a pas de bien dans une religion sans prière. »"
+  },
+  {
+   "q": "Pourquoi ʿUthmân ibn Abî al-ʿÂs est-il nommé imam malgré son jeune âge ?",
+   "options": [
+    "Il était le plus riche",
+    "Il avait la plus belle voix",
+    "Il était le plus avancé dans la lecture du Coran",
+    "Il était le fils du chef"
+   ],
+   "answer": 2,
+   "explain": "Le critère retenu est la connaissance du Coran, pas l’âge ni le rang."
+  }
+ ],
+ "farewell_hajj": [
+  {
+   "q": "Quel verset est révélé à ʿArafa lors du pèlerinage d’adieu ?",
+   "options": [
+    "« Lis, au nom de ton Seigneur »",
+    "« Aujourd’hui, J’ai parachevé pour vous votre religion »",
+    "« Ô toi qui es enveloppé »",
+    "« La vérité est venue »"
+   ],
+   "answer": 1,
+   "explain": "Le verset 5:3 est révélé le jour de ʿArafa."
+  },
+  {
+   "q": "Que demande le Prophète ﷺ à la foule à la fin de son sermon ?",
+   "options": [
+    "« Êtes-vous satisfaits ? »",
+    "« Me suivrez-vous ? »",
+    "« Ai-je transmis ? »",
+    "« Qui sera mon successeur ? »"
+   ],
+   "answer": 2,
+   "explain": "Après leur « oui », il prend Allah à témoin."
+  }
+ ],
+ "death_prophet": [
+  {
+   "q": "Qui le Prophète ﷺ charge-t-il de diriger la prière pendant sa maladie ?",
+   "options": [
+    "ʿAlî",
+    "Abû Bakr",
+    "ʿUthmân",
+    "ʿUmar"
+   ],
+   "answer": 1,
+   "explain": "« Dites à Abû Bakr de diriger la prière » ; les compagnons y verront un signe pour la succession."
+  },
+  {
+   "q": "Quel verset Abû Bakr récite-t-il pour calmer la communauté ?",
+   "options": [
+    "« Nous sommes à Allah et c’est à Lui que nous retournons »",
+    "« Muhammad n’est qu’un messager… » (3:144)",
+    "« Aujourd’hui, J’ai parachevé votre religion »",
+    "« Toute âme goûtera la mort »"
+   ],
+   "answer": 1,
+   "explain": "Il rappelle que des messagers sont passés avant lui (3:144)."
+  }
+ ]
+}

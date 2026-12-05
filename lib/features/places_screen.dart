@@ -5,6 +5,7 @@ import '../core/place_image.dart';
 import '../data/models.dart';
 import '../state/app_state.dart';
 import 'nav.dart';
+import '../core/premium_widgets.dart';
 
 const _minLat = 10.5, _maxLat = 31.0, _minLon = 32.0, _maxLon = 58.0;
 const _africaCoast = [
@@ -213,7 +214,7 @@ class _PlacesScreenState extends State<PlacesScreen> with SingleTickerProviderSt
                               border: Border.all(color: selectedCityId == id ? cs.primary : const Color(0xFF9C8357), width: 1.2),
                               boxShadow: [BoxShadow(color: Colors.black.withOpacity(.18), blurRadius: 5, offset: const Offset(0,2))],
                             ),
-                            child: Text(p.name, maxLines: 2, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis,
+                            child: Text(p.name, maxLines: 2, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, textScaler: TextScaler.noScaling,
                               style: TextStyle(fontSize: 10.5, height: 1.05, fontWeight: FontWeight.w700,
                                 color: selectedCityId == id ? cs.onPrimary : (dark ? const Color(0xFFF0E3C5) : const Color(0xFF49391F))),
                             ),
@@ -239,7 +240,7 @@ class _PlacesScreenState extends State<PlacesScreen> with SingleTickerProviderSt
                             child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                               Icon(Icons.location_on_rounded, size: 15, color: cs.primary),
                               const SizedBox(width: 3),
-                              Expanded(child: Text(child.name, maxLines: 2, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis,
+                              Expanded(child: Text(child.name, maxLines: 2, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, textScaler: TextScaler.noScaling,
                                 style: TextStyle(fontSize: 10, height: 1.05, fontWeight: FontWeight.w700, color: dark ? const Color(0xFFF5E9D0) : const Color(0xFF49391F)))),
                             ]),
                           ),
@@ -299,8 +300,8 @@ class _PlacesScreenState extends State<PlacesScreen> with SingleTickerProviderSt
             itemBuilder: (context, i) { final e = events[i]; return ListTile(
               dense: true, leading: Icon(precisionIcon(e.datePrecision), color: cs.primary),
               title: Text(e.title, maxLines: 2, overflow: TextOverflow.ellipsis),
-              subtitle: Text('${e.dateLabel} · ${Strings.lang == 'ar' ? 'موقع تقريبي' : (Strings.lang == 'en' ? 'Approximate location' : 'Lieu approximatif')}'),
-              trailing: Icon(s.canOpenEvent(e) ? Icons.chevron_right : Icons.lock_outline),
+              subtitle: Text(e.dateLabel, maxLines: 1, overflow: TextOverflow.ellipsis),
+              trailing: s.canOpenEvent(e) ? const Icon(Icons.chevron_right) : (s.isWaitingForRelease(e.id) ? const SoonBadge() : const PremiumBadge(compact: true)),
               onTap: () => openEvent(context, s, e),
             ); },
           )),
@@ -427,14 +428,13 @@ class PlaceSheet extends StatelessWidget {
         ClipRRect(borderRadius: BorderRadius.circular(16), child: PlaceImage(place: place, height: 190, width: double.infinity)),
         const SizedBox(height: 6),
         if (placeImageCaption(place).isNotEmpty) Text(placeImageCaption(place), style: tt.bodySmall),
-        if (place.hasImage) Text(placeImageCreditLine(place), style: tt.labelSmall),
-        if (place.imageAsset == null && place.imageSourceUrl != null) SelectableText(place.imageSourceUrl!, style: tt.labelSmall?.copyWith(color: cs.primary)),
+        Text(placeImageCreditLine(place), style: tt.labelSmall?.copyWith(color: cs.onSurfaceVariant)),
         const SizedBox(height: 10),
       ],
       Text(place.description,style:tt.bodyLarge?.copyWith(height:1.5)),
       const SizedBox(height:16), Text(tr('related_events'),style:tt.titleMedium?.copyWith(color:cs.primary)),
       if(events.isEmpty) Text(tr('no_related')),
-      for(final e in events) ListTile(contentPadding:EdgeInsets.zero,leading:Icon(precisionIcon(e.datePrecision)),title:Text(e.title),subtitle:Text(e.dateLabel),trailing:Icon(state.canOpenEvent(e)?Icons.chevron_right:Icons.lock_outline),onTap:(){Navigator.pop(context);openEvent(parent,state,e);}),
+      for(final e in events) ListTile(contentPadding:EdgeInsets.zero,leading:Icon(precisionIcon(e.datePrecision)),title:Text(e.title,maxLines:2,overflow:TextOverflow.ellipsis),subtitle:Text(e.dateLabel,maxLines:1,overflow:TextOverflow.ellipsis),trailing:state.canOpenEvent(e)?const Icon(Icons.chevron_right):(state.isWaitingForRelease(e.id)?const SoonBadge():const PremiumBadge(compact:true)),onTap:(){Navigator.pop(context);openEvent(parent,state,e);}),
     ]));
   }
 }

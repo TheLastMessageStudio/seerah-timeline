@@ -44,10 +44,6 @@ class BookDetailScreen extends StatelessWidget {
           const SizedBox(height: 28),
           if (book.description.isNotEmpty)
             Text(book.description, style: tt.bodyLarge?.copyWith(height: 1.55), textAlign: TextAlign.center),
-          if (book.rightsNote != null && book.rightsNote!.isNotEmpty) ...[
-            const SizedBox(height: 10),
-            Text(book.rightsNote!, style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant), textAlign: TextAlign.center),
-          ],
           const SizedBox(height: 28),
           if (canRead) FilledButton.icon(
             onPressed: () => context.push(isCorpus
@@ -58,11 +54,15 @@ class BookDetailScreen extends StatelessWidget {
           ),
           if (hasPdf) ...[
             const SizedBox(height: 12),
-            Text(Strings.lang == 'ar' ? 'يُفتح ملف PDF داخل قارئ التطبيق، لكنه لا يزال مستضافًا في المكتبة الرقمية ويتطلب اتصالًا بالإنترنت؛ ولم يُدمج بعد للعمل دون اتصال.' : (Strings.lang == 'en' ? 'The PDF opens in the in-app reader. This edition is still hosted by the digital library and requires an internet connection; offline bundling is not yet available.' : 'Le PDF s’ouvre dans le lecteur intégré à l’application, mais cette édition reste hébergée par la bibliothèque numérique et nécessite une connexion. Son intégration hors ligne reste à faire.'), textAlign: TextAlign.center, style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              Icon(Icons.wifi_rounded, size: 16, color: cs.onSurfaceVariant),
+              const SizedBox(width: 6),
+              Flexible(child: Text(tr('pdf_online_note'), textAlign: TextAlign.center, style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant))),
+            ]),
           ],
           if (isDossier) ...[
             const SizedBox(height: 16),
-            Text(Strings.lang == 'ar' ? 'ملاحظات تحريرية وليست نصاً كاملاً للكتاب. لا توجد صفحات أو اقتباسات حرفية غير محققة.' : (Strings.lang == 'en' ? 'Editorial study notes, not the complete book text. No unverified page numbers or quotations are presented.' : 'Notes de lecture éditoriales, et non le texte intégral du livre. Aucun numéro de page ni citation non vérifiés ne sont présentés.'), textAlign: TextAlign.center, style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+            Text(tr('dossier_note'), textAlign: TextAlign.center, style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
           ],
           if (!canRead) ...[
             const SizedBox(height: 10),

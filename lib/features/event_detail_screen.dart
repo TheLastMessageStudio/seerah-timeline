@@ -2,6 +2,7 @@ import '../l10n/strings.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../core/widgets.dart';
+import '../core/premium_widgets.dart';
 import '../core/place_image.dart';
 import '../data/models.dart';
 import '../data/repository.dart';
@@ -97,7 +98,10 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
               if (places.where((p) => p.hasImage).isNotEmpty) ...[
                 const SizedBox(height: 14),
                 SizedBox(
-                  height: 218,
+                  // Hauteur calculée selon la taille du texte choisie : image (150)
+                  // + nom, légende sur 2 lignes et mention (≈ 4 lignes) + marges.
+                  // Une hauteur fixe de 218 provoquait « bottom overflowed ».
+                  height: 150 + 14 + MediaQuery.textScalerOf(context).scale(19) * 4,
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     itemCount: places.where((p) => p.hasImage).length,
@@ -109,11 +113,11 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           ClipRRect(
                             borderRadius: BorderRadius.circular(16),
-                            child: PlaceImage(place: illustrated, height: 166, width: double.infinity),
+                            child: PlaceImage(place: illustrated, height: 150, width: double.infinity),
                           ),
                           const SizedBox(height: 5),
                           Text(illustrated.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: tt.labelLarge),
-                          Text(placeImageCaption(illustrated), maxLines: 2, overflow: TextOverflow.ellipsis, style: tt.bodySmall),
+                          Flexible(child: Text(placeImageCaption(illustrated), maxLines: 2, overflow: TextOverflow.ellipsis, style: tt.bodySmall)),
                           Text(placeImageCreditLine(illustrated), maxLines: 1, overflow: TextOverflow.ellipsis, style: tt.labelSmall),
                         ]),
                       );
@@ -122,14 +126,23 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                 ),
               ],
               const SizedBox(height: 10),
-              Wrap(spacing: 8, runSpacing: 4, children: [
-                Chip(
-                  avatar: const Icon(Icons.event, size: 16),
-                  label: Text(e.dateLabel),
-                  visualDensity: VisualDensity.compact,
-                ),
-                PrecisionChip(e.datePrecision),
-              ]),
+              // Libellé de date sur plusieurs lignes si besoin : une Chip ne passe
+              // pas à la ligne et débordait avec les dates longues.
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                decoration: BoxDecoration(color: cs.surfaceContainerLow, borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: cs.outline.withOpacity(.35))),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Icon(Icons.event_rounded, size: 18, color: cs.primary),
+                  const SizedBox(width: 8),
+                  Expanded(child: Text(e.dateLabel, style: tt.bodyMedium?.copyWith(fontWeight: FontWeight.w600))),
+                  const SizedBox(width: 8),
+                  Icon(precisionIcon(e.datePrecision), size: 16, color: cs.secondary),
+                  const SizedBox(width: 4),
+                  Text(precisionLabel(e.datePrecision), style: tt.labelMedium?.copyWith(color: cs.secondary)),
+                ]),
+              ),
               const SizedBox(height: 12),
               Row(children: [
                 Expanded(
@@ -153,7 +166,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                 ),
               ),
               const SizedBox(height: 8),
-              if (!details) ...[
+              if (!details || e.content.where((section) => !_isChronologySection(section)).isEmpty) ...[
                 Card(
                   margin: EdgeInsets.zero,
                   color: cs.surfaceContainerLow,
@@ -169,8 +182,10 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                     ]),
                   ),
                 ),
-              ] else ...[
-                Padding(
+                const SizedBox(height: 12),
+              ],
+              if (details) ...[
+                if (e.content.where((section) => !_isChronologySection(section)).isNotEmpty) Padding(
                   padding: const EdgeInsets.fromLTRB(2, 4, 2, 12),
                   child: Row(children: [
                     Icon(Icons.auto_stories_rounded, color: cs.secondary, size: 20),
@@ -242,7 +257,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       ],
                     ),
                   ),
-                if (e.reliabilityNote != null)
+                if ((e.reliabilityNote ?? '').trim().isNotEmpty)
                   Card(
                     child: ExpansionTile(
                       leading: const Icon(Icons.fact_check_outlined),
@@ -252,13 +267,15 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                     ),
                   ),
                 const SizedBox(height: 12),
+              ],
+              ...[
                 if (persons.isNotEmpty) ...[
                   Text(tr('persons'), style: tt.titleMedium?.copyWith(color: cs.primary)),
                   const SizedBox(height: 6),
                   Wrap(spacing: 8, children: [
                     for (final p in persons)
                       ActionChip(
-                        avatar: state.canOpenPerson(p) ? null : const Icon(Icons.lock_outline, size: 14),
+                        avatar: state.canOpenPerson(p) ? null : const Icon(Icons.workspace_premium_rounded, size: 14, color: premiumGoldDeep),
                         label: Text(p.name),
                         onPressed: () => openPerson(context, state, p),
                       ),
@@ -271,7 +288,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                   Wrap(spacing: 8, children: [
                     for (final p in places)
                       ActionChip(
-                        avatar: Icon(state.canOpenPlace(p) ? Icons.place_outlined : Icons.lock_outline, size: 14),
+                        avatar: state.canOpenPlace(p) ? const Icon(Icons.place_outlined, size: 14) : const Icon(Icons.workspace_premium_rounded, size: 14, color: premiumGoldDeep),
                         label: Text(p.name),
                         onPressed: () => openPlace(context, state, p),
                       ),
@@ -332,6 +349,10 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                 ],
               ],
               const SizedBox(height: 24),
+              if (!state.isPremium) ...[
+                PremiumTeaser(state: state, title: tr('teaser_title'), body: tr('teaser_body', {'n': state.repo.events.length})),
+                const SizedBox(height: 16),
+              ],
               _QuizBonus(event: e, repo: repo),
               const SizedBox(height: 16),
             ],
@@ -354,76 +375,63 @@ class _QuizBonus extends StatefulWidget {
 class _QuizBonusState extends State<_QuizBonus> {
   final Map<int, int> _answers = {};
 
-  List<Map<String, dynamic>> _buildQuestions() {
-    final sections = widget.event.content;
-    if (sections.length < 2) return const [];
-    final questions = <Map<String, dynamic>>[];
-    final prompts = Strings.lang == 'en'
-        ? ['Which aspect of the event is explained in this excerpt?', 'Which part of the account does this passage describe?', 'What theme is developed in the paragraph below?', 'Which element of the entry is illustrated by this text?']
-        : (Strings.lang == 'ar'
-            ? ['أي جانب من الحدث يشرحه هذا المقطع؟', 'إلى أي جزء من الرواية يشير هذا النص؟', 'ما الموضوع الذي تتناوله الفقرة؟', 'أي عنصر من هذه الصفحة يوضحه النص؟']
-            : ['Quel aspect de l’événement est expliqué dans cet extrait ?', 'À quelle partie du récit ce passage correspond-il ?', 'Quel thème est développé dans le paragraphe ci-dessous ?', 'Quel élément de la fiche est illustré par ce texte ?']);
-    for (var q = 0; q < 2 && q < sections.length; q++) {
-      final correctSection = sections[(widget.event.sortOrder ~/ 10 + q) % sections.length];
-      final excerpt = correctSection.body.trim().split(RegExp(r'(?<=[.!?])\s+')).first;
-      final choices = <String>[correctSection.heading];
-      for (final section in sections) {
-        if (section.heading != correctSection.heading && choices.length < 3) choices.add(section.heading);
-      }
-      // Shuffle distractors deterministically per event without repeating a fixed pair.
-      final globalHeadings = widget.repo.events
-          .where((e) => e.id != widget.event.id)
-          .expand((e) => e.content.map((s) => s.heading))
-          .where((h) => !choices.contains(h));
-      for (final h in globalHeadings) { if (choices.length >= 4) break; choices.add(h); }
-      final shift = (widget.event.sortOrder + q * 3) % choices.length;
-      final rotated = [...choices.skip(shift), ...choices.take(shift)];
-      questions.add({
-        'prompt': prompts[(widget.event.sortOrder + q) % prompts.length],
-        'excerpt': excerpt.length > 190 ? '${excerpt.substring(0, 187)}…' : excerpt,
-        'options': rotated,
-        'correct': rotated.indexOf(correctSection.heading),
-      });
-    }
-    return questions;
+  @override
+  void didUpdateWidget(covariant _QuizBonus old) {
+    super.didUpdateWidget(old);
+    if (old.event.id != widget.event.id) _answers.clear();
   }
 
   @override
   Widget build(BuildContext context) {
-    final questions = _buildQuestions();
+    final questions = widget.repo.quizFor(widget.event.id);
     if (questions.isEmpty) return const SizedBox.shrink();
     final cs = Theme.of(context).colorScheme;
     final tt = Theme.of(context).textTheme;
+    final score = [for (final e in _answers.entries) if (e.value == questions[e.key].answer) 1].length;
+    final done = _answers.length == questions.length;
+    String qLabel(int n) => Strings.lang == 'ar' ? 'السؤال $n من ${questions.length}' : (Strings.lang == 'en' ? 'Question $n of ${questions.length}' : 'Question $n sur ${questions.length}');
     return Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(
       crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [Icon(Icons.quiz_outlined, color: cs.primary), const SizedBox(width: 8),
           Expanded(child: Text(tr('quiz_bonus'), style: tt.titleMedium?.copyWith(fontWeight: FontWeight.w700))) ]),
-        const SizedBox(height: 6),
-        Text(Strings.lang == 'en' ? 'Reading-comprehension questions based on this entry.' : (Strings.lang == 'ar' ? 'أسئلة فهم مبنية على فقرات هذه الصفحة.' : 'Questions de compréhension construites à partir des paragraphes de cette fiche.'), style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+        const SizedBox(height: 4),
+        Text(Strings.lang == 'en' ? 'Test what you remember from this entry.' : (Strings.lang == 'ar' ? 'اختبر ما بقي في ذهنك من هذه الصفحة.' : 'Vérifie ce que tu as retenu de cette fiche.'), style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
         for (var q = 0; q < questions.length; q++) ...[
           const SizedBox(height: 16),
-          Text(Strings.lang == 'en' ? 'Question ${q + 1}' : (Strings.lang == 'ar' ? 'السؤال ${q + 1}' : 'Question ${q + 1}'), style: tt.labelLarge?.copyWith(color: cs.primary)),
-          const SizedBox(height: 5),
-          Text(questions[q]['prompt'] as String, style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
-          const SizedBox(height: 7),
-          Container(width: double.infinity, padding: const EdgeInsets.all(12), decoration: BoxDecoration(color: cs.surfaceContainerLow, borderRadius: BorderRadius.circular(12)), child: Text('« ${questions[q]['excerpt']} »', style: tt.bodyMedium)),
+          Text(qLabel(q + 1), style: tt.labelLarge?.copyWith(color: cs.primary)),
+          const SizedBox(height: 4),
+          Text(questions[q].question, style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
-          for (var i = 0; i < (questions[q]['options'] as List<String>).length; i++)
+          for (var i = 0; i < questions[q].options.length; i++)
             Padding(padding: const EdgeInsets.only(bottom: 6), child: Material(
-              color: _answers[q] == null ? cs.surfaceContainerLow : (i == questions[q]['correct'] ? cs.primaryContainer.withOpacity(.7) : (_answers[q] == i ? cs.errorContainer.withOpacity(.7) : cs.surfaceContainerLow)),
+              color: _answers[q] == null ? cs.surfaceContainerLow : (i == questions[q].answer ? cs.primaryContainer.withOpacity(.7) : (_answers[q] == i ? cs.errorContainer.withOpacity(.7) : cs.surfaceContainerLow)),
               borderRadius: BorderRadius.circular(10), child: InkWell(
                 borderRadius: BorderRadius.circular(10),
                 onTap: _answers[q] != null ? null : () => setState(() => _answers[q] = i),
                 child: Padding(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10), child: Row(children: [
-                  Expanded(child: Text((questions[q]['options'] as List<String>)[i])),
-                  if (_answers[q] != null && i == questions[q]['correct']) Icon(Icons.check_circle, color: cs.primary, size: 18)
+                  Expanded(child: Text(questions[q].options[i])),
+                  if (_answers[q] != null && i == questions[q].answer) Icon(Icons.check_circle, color: cs.primary, size: 18)
                   else if (_answers[q] == i) Icon(Icons.cancel, color: cs.error, size: 18),
                 ])),
               ),
             )),
-          if (_answers[q] != null) Text(_answers[q] == questions[q]['correct'] ? tr('quiz_correct') : (Strings.lang == 'en' ? 'Review the passage: the correct answer is highlighted.' : (Strings.lang == 'ar' ? 'راجع النص؛ الإجابة الصحيحة مميزة.' : 'Relis le passage : la réponse correcte est mise en évidence.')), style: tt.bodySmall?.copyWith(color: _answers[q] == questions[q]['correct'] ? cs.primary : cs.error)),
+          if (_answers[q] != null) ...[
+            const SizedBox(height: 2),
+            Text(_answers[q] == questions[q].answer ? tr('quiz_correct') : tr('quiz_incorrect'),
+                style: tt.bodySmall?.copyWith(fontWeight: FontWeight.w700, color: _answers[q] == questions[q].answer ? cs.primary : cs.error)),
+            if (questions[q].explain.isNotEmpty)
+              Padding(padding: const EdgeInsets.only(top: 3), child: Text(questions[q].explain, style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant))),
+          ],
         ],
-        if (_answers.length == questions.length) Align(alignment: Alignment.centerRight, child: TextButton.icon(onPressed: () => setState(_answers.clear), icon: const Icon(Icons.refresh, size: 17), label: Text(tr('quiz_retry')))),
+        if (done) ...[
+          const SizedBox(height: 12),
+          Row(children: [
+            Expanded(child: Text(
+              Strings.lang == 'ar' ? 'النتيجة: $score / ${questions.length}' : (Strings.lang == 'en' ? 'Score: $score / ${questions.length}' : 'Score : $score / ${questions.length}'),
+              style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w700))),
+            TextButton.icon(onPressed: () => setState(_answers.clear), icon: const Icon(Icons.refresh, size: 17), label: Text(tr('quiz_retry'))),
+          ]),
+        ],
       ],
     )));
   }

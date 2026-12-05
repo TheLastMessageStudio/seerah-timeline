@@ -6,6 +6,7 @@ import 'family_tree_screen.dart';
 import '../data/models.dart';
 import '../state/app_state.dart';
 import 'nav.dart';
+import '../core/premium_widgets.dart';
 import 'package:go_router/go_router.dart';
 
 class PersonsScreen extends StatefulWidget {
@@ -27,11 +28,19 @@ class _PersonsScreenState extends State<PersonsScreen> {
       ScreenTitle(tr('persons_title')),
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-        child: SizedBox(width: double.infinity, child: OutlinedButton.icon(
-          onPressed: () => context.push('/family-tree'),
-          icon: const Icon(Icons.account_tree_outlined),
-          label: Text(tr('family_tree')),
-        )),
+        child: Row(children: [
+          Expanded(child: OutlinedButton.icon(
+            onPressed: () => context.push('/family-tree'),
+            icon: const Icon(Icons.account_tree_outlined),
+            label: Text(tr('family_tree')),
+          )),
+          const SizedBox(width: 10),
+          Expanded(child: FilledButton.icon(
+            onPressed: () => context.push('/graph'),
+            icon: const Icon(Icons.hub_outlined),
+            label: Text(tr('graph_open')),
+          )),
+        ]),
       ),
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
@@ -52,9 +61,9 @@ class _PersonsScreenState extends State<PersonsScreen> {
               child: ListTile(
                 // Initiale seulement : jamais de portrait.
                 leading: CircleAvatar(child: Text(p.name.substring(0, 1))),
-                title: Text(p.name),
-                subtitle: Text(p.role),
-                trailing: Icon(locked ? Icons.lock_outline : Icons.chevron_right),
+                title: Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+                subtitle: Text(p.role, maxLines: 2, overflow: TextOverflow.ellipsis),
+                trailing: locked ? const PremiumBadge(compact: true) : const Icon(Icons.chevron_right),
                 onTap: () => openPerson(context, s, p),
               ),
             );
@@ -140,7 +149,11 @@ class _FamilyLinks extends StatelessWidget {
         Wrap(spacing: 7, runSpacing: 6, children: [
           for (final item in linked) ActionChip(
             avatar: Icon(item.relation.kind == 'spouse' ? Icons.favorite_border : (item.relation.kind == 'cousin' ? Icons.groups_outlined : Icons.family_restroom), size: 15, color: cs.primary),
-            label: Text('${_label(item.relation.kind)} : ${item.person!.name}', style: tt.labelMedium),
+            label: ConstrainedBox(
+              // Une puce ne passe pas à la ligne : on limite sa largeur pour éviter le débordement.
+              constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width - 140),
+              child: Text('${_label(item.relation.kind)} : ${item.person!.name}', maxLines: 1, overflow: TextOverflow.ellipsis, style: tt.labelMedium),
+            ),
             onPressed: () => openPerson(context, state, item.person!),
           ),
         ]),
@@ -211,13 +224,13 @@ class PersonDetailScreen extends StatelessWidget {
             margin: const EdgeInsets.only(bottom: 8),
             child: ListTile(
               leading: Icon(precisionIcon(e.datePrecision), color: cs.primary),
-              title: Text(e.title, style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+              title: Text(e.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
               subtitle: Padding(padding: const EdgeInsets.only(top: 4), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(e.dateLabel, style: tt.labelSmall?.copyWith(color: cs.secondary)),
                 const SizedBox(height: 4),
                 Text(e.summary, maxLines: 4, overflow: TextOverflow.ellipsis, style: tt.bodySmall?.copyWith(height: 1.4)),
               ])),
-              trailing: Icon(state.canOpenEvent(e) ? Icons.chevron_right : Icons.lock_outline),
+              trailing: state.canOpenEvent(e) ? const Icon(Icons.chevron_right) : (state.isWaitingForRelease(e.id) ? const SoonBadge() : const PremiumBadge(compact: true)),
               onTap: () => openEvent(context, state, e),
             ),
           ),
