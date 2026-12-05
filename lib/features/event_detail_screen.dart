@@ -89,12 +89,12 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
           body: ListView(
             padding: const EdgeInsets.all(20),
             children: [
-              if (e.titleAr.isNotEmpty && Strings.lang != 'ar')
-                Directionality(
-                  textDirection: TextDirection.rtl,
-                  child: Text(e.titleAr, style: tt.headlineSmall?.copyWith(color: cs.primary)),
-                ),
-              Text(e.title, style: tt.headlineSmall),
+              _EventHero(
+                title: e.title,
+                titleAr: e.titleAr.isNotEmpty && Strings.lang != 'ar' ? e.titleAr : null,
+                date: e.dateLabel,
+                place: places.where((p) => p.hasImage).firstOrNull,
+              ),
               if (places.where((p) => p.hasImage).isNotEmpty) ...[
                 const SizedBox(height: 14),
                 SizedBox(
@@ -434,5 +434,51 @@ class _QuizBonusState extends State<_QuizBonus> {
         ],
       ],
     )));
+  }
+}
+
+
+/// Large header in the launcher style: the place image fills the width,
+/// darkened at the bottom, with the gold date line and the titles over it.
+class _EventHero extends StatelessWidget {
+  const _EventHero({required this.title, required this.titleAr, required this.date, required this.place});
+  final String title;
+  final String? titleAr;
+  final String date;
+  final Place? place;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final tt = Theme.of(context).textTheme;
+    final texts = Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+      Text(date, maxLines: 2, overflow: TextOverflow.ellipsis,
+          style: tt.labelLarge?.copyWith(color: const Color(0xFFE0B85C), letterSpacing: .3)),
+      const SizedBox(height: 6),
+      Text(title, style: tt.headlineMedium?.copyWith(color: place == null ? null : Colors.white, height: 1.1)),
+      if (titleAr != null) ...[
+        const SizedBox(height: 6),
+        Directionality(
+          textDirection: TextDirection.rtl,
+          child: Text(titleAr!, style: tt.titleLarge?.copyWith(color: place == null ? cs.primary : const Color(0xFFE0B85C))),
+        ),
+      ],
+    ]);
+    if (place == null) return Padding(padding: const EdgeInsets.only(bottom: 4), child: texts);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(18),
+      child: SizedBox(
+        height: 280,
+        child: Stack(fit: StackFit.expand, children: [
+          PlaceImage(place: place!, height: 280, width: double.infinity),
+          const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
+            begin: Alignment.bottomCenter, end: Alignment.topCenter,
+            colors: [Color(0xF20E0B07), Color(0x990E0B07), Color(0x000E0B07)], stops: [0, .45, .85]))),
+          const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
+            colors: [Color(0xB30E0B07), Color(0x000E0B07)], stops: [0, .6]))),
+          Positioned(left: 22, right: 22, bottom: 20, child: texts),
+        ]),
+      ),
+    );
   }
 }

@@ -10,11 +10,11 @@ const _green = Color(0xFF1A5640);
 const _green2 = Color(0xFFE3EDE7);
 const _gold = Color(0xFF9A6F22);
 
-const _dBg = Color(0xFF16130D);
-const _dCard = Color(0xFF1E1A12);
+const _dBg = Color(0xFF0E0B07);
+const _dCard = Color(0xFF17130C);
 const _dInk = Color(0xFFF1EBDD);
 const _dMute = Color(0xFFBDB4A2);
-const _dLine = Color(0xFF3A3427);
+const _dLine = Color(0xFF2E281C);
 const _dGold = Color(0xFFE0B85C);
 const _dGreen = Color(0xFF8FC3A3);
 
@@ -22,20 +22,20 @@ ThemeData buildTheme(Brightness b) {
   final dark = b == Brightness.dark;
   final base = ColorScheme.fromSeed(seedColor: _green, brightness: b);
   final scheme = base.copyWith(
-    primary: dark ? _dGreen : _green,
-    onPrimary: dark ? const Color(0xFF0C2418) : Colors.white,
-    primaryContainer: dark ? const Color(0xFF22362B) : _green2,
+    primary: dark ? _dGold : _green,
+    onPrimary: dark ? _dBg : Colors.white,
+    primaryContainer: dark ? const Color(0xFF3A2E14) : _green2,
     onPrimaryContainer: dark ? _dInk : _ink,
-    secondary: dark ? _dGold : _gold,
+    secondary: dark ? _dGreen : _gold,
     onSecondary: dark ? const Color(0xFF2A1F08) : Colors.white,
     tertiary: dark ? _dGold : _gold,
     surface: dark ? _dBg : _paper,
     onSurface: dark ? _dInk : _ink,
     onSurfaceVariant: dark ? _dMute : _mute,
     surfaceContainerLowest: dark ? _dCard : Colors.white,
-    surfaceContainerLow: dark ? const Color(0xFF1B170F) : _soft,
-    surfaceContainer: dark ? const Color(0xFF241F15) : const Color(0xFFEDE7DA),
-    surfaceContainerHigh: dark ? const Color(0xFF2B261A) : const Color(0xFFE7E0D1),
+    surfaceContainerLow: dark ? const Color(0xFF14110A) : _soft,
+    surfaceContainer: dark ? const Color(0xFF1D1810) : const Color(0xFFEDE7DA),
+    surfaceContainerHigh: dark ? const Color(0xFF241E13) : const Color(0xFFE7E0D1),
     outline: dark ? _dLine : _line,
     outlineVariant: dark ? _dLine : _line,
   );
@@ -127,7 +127,7 @@ ThemeData buildTheme(Brightness b) {
           IconThemeData(color: states.contains(WidgetState.selected) ? scheme.primary : scheme.onSurfaceVariant)),
     ),
     navigationRailTheme: NavigationRailThemeData(
-      backgroundColor: scheme.surfaceContainerLowest,
+      backgroundColor: dark ? const Color(0xFF0A0805) : scheme.surfaceContainerLowest,
       indicatorColor: scheme.primaryContainer,
       selectedIconTheme: IconThemeData(color: scheme.primary),
       unselectedIconTheme: IconThemeData(color: scheme.onSurfaceVariant),
@@ -135,6 +135,7 @@ ThemeData buildTheme(Brightness b) {
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         elevation: 0,
+        textStyle: const TextStyle(fontWeight: FontWeight.w700, letterSpacing: .3),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
       ),

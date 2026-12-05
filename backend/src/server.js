@@ -117,7 +117,7 @@ async function loadMembership(accessToken) {
   // Patreon API v2 requires nested includes and explicit fields for related resources.
   const query = new URLSearchParams({
     include: 'memberships.campaign,memberships.currently_entitled_tiers,campaign',
-    'fields[user]': 'full_name',
+    'fields[user]': 'full_name,image_url,thumb_url',
     'fields[member]': 'patron_status,last_charge_status,last_charge_date,currently_entitled_amount_cents',
     'fields[tier]': 'title,amount_cents',
   });
@@ -160,7 +160,7 @@ async function loadMembership(accessToken) {
     return {
       hubLevel: 3,
       majlis: true, majlisTierName: isCreator ? 'Créateur (accès complet)' : 'Testeur (accès complet)',
-      userId: user?.id, patreonName: user?.attributes?.full_name || null, memberId: selected?.id || null,
+      userId: user?.id, patreonName: user?.attributes?.full_name || null, patreonImage: user?.attributes?.thumb_url || user?.attributes?.image_url || null, memberId: selected?.id || null,
       tierId: null, tierCode: isCreator ? 'creator' : 'admin',
       tierName: isCreator ? 'Créateur (accès complet)' : 'Testeur (accès complet)',
       entitlements: allEntitlements, premium: true,
@@ -175,7 +175,7 @@ async function loadMembership(accessToken) {
   return {
     hubLevel,
     majlis: Boolean(majlisTier), majlisTierName: majlisTier?.attributes?.title || null,
-    userId: user?.id, patreonName: user?.attributes?.full_name || null, memberId: selected?.id || null,
+    userId: user?.id, patreonName: user?.attributes?.full_name || null, patreonImage: user?.attributes?.thumb_url || user?.attributes?.image_url || null, memberId: selected?.id || null,
     tierId: chosen?.id || null, tierCode: chosen?.rule.code || null,
     tierName: chosen?.rule.label || chosen?.title || null,
     entitlements: [...new Set(entitlements)], premium: active,
@@ -347,7 +347,7 @@ app.get('/v1/premium/status', auth, async (req, res) => {
     const row = await pool.query('SELECT is_connected,is_premium,tier_code,tier_name,entitlements,valid_until,last_verified_at FROM patreon_links WHERE installation_id=$1', [req.installationId]);
     if (!row.rowCount) return res.json({ patreon_connected: false, premium: false, entitlements: [] });
     const r = row.rows[0];
-    res.json({ hub_level: membership?.hubLevel ?? 0, majlis: membership?.majlis ?? false, majlis_tier: membership?.majlisTierName ?? null, patreon_connected: r.is_connected, patreon_name: membership?.patreonName ?? null, premium: membership?.premium ?? r.is_premium, tier_code: membership?.tierCode ?? r.tier_code, tier_name: membership?.tierName ?? r.tier_name, entitlements: membership?.entitlements ?? r.entitlements ?? [], valid_until: r.valid_until, verified_at: r.last_verified_at });
+    res.json({ hub_level: membership?.hubLevel ?? 0, majlis: membership?.majlis ?? false, majlis_tier: membership?.majlisTierName ?? null, patreon_connected: r.is_connected, patreon_name: membership?.patreonName ?? null, patreon_image: membership?.patreonImage ?? null, premium: membership?.premium ?? r.is_premium, tier_code: membership?.tierCode ?? r.tier_code, tier_name: membership?.tierName ?? r.tier_name, entitlements: membership?.entitlements ?? r.entitlements ?? [], valid_until: r.valid_until, verified_at: r.last_verified_at });
   } catch (e) { console.error('Status check failed', e); res.status(503).json({ error: 'patreon_verification_unavailable' }); }
 });
 app.post('/v1/patreon/disconnect', auth, async (req, res) => {

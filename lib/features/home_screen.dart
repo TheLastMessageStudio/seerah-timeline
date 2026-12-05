@@ -31,12 +31,22 @@ class HomeScreen extends StatelessWidget {
         // ---------- En-tête ----------
         Container(
           padding: const EdgeInsets.fromLTRB(20, 8, 8, 20),
+          clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            color: cs.surfaceContainerLowest,
+            color: const Color(0xFF0E0B07),
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: cs.outline),
+            image: const DecorationImage(
+              image: AssetImage('assets/images/game/jabal_al_nur_game.webp'),
+              fit: BoxFit.cover,
+              alignment: Alignment(.6, 0),
+              colorFilter: ColorFilter.mode(Color(0x8C0E0B07), BlendMode.darken),
+            ),
           ),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child: Theme(
+            data: Theme.of(context).copyWith(colorScheme: cs.copyWith(
+              onSurface: Colors.white, onSurfaceVariant: const Color(0xD9FFFFFF),
+              secondary: const Color(0xFFE0B85C), primary: const Color(0xFFE0B85C))),
+            child: Builder(builder: (context) { final cs = Theme.of(context).colorScheme; return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Expanded(
                 child: Text('السيرة النبوية', textDirection: TextDirection.rtl, textAlign: TextAlign.left, maxLines: 1,
@@ -63,14 +73,16 @@ class HomeScreen extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(4),
-                  child: LinearProgressIndicator(value: total == 0 ? 0 : done / total, minHeight: 4),
+                  child: LinearProgressIndicator(value: total == 0 ? 0 : done / total, minHeight: 4,
+                      color: const Color(0xFFE0B85C), backgroundColor: Colors.white24),
                 ),
                 const SizedBox(height: 6),
                 Text(tr('events_read', {'done': done, 'total': total}),
                     style: tt.labelMedium?.copyWith(color: cs.onSurfaceVariant)),
               ]),
             ),
-          ]),
+          ]); }),
+          ),
         ),
         const SizedBox(height: 14),
 

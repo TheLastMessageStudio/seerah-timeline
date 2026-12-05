@@ -60,7 +60,11 @@ class _PersonsScreenState extends State<PersonsScreen> {
             return Card(
               child: ListTile(
                 // Initiale seulement : jamais de portrait.
-                leading: CircleAvatar(child: Text(p.name.substring(0, 1))),
+                leading: CircleAvatar(
+                  backgroundColor: Theme.of(context).colorScheme.primary.withOpacity(.16),
+                  foregroundColor: Theme.of(context).colorScheme.primary,
+                  child: Text(p.name.substring(0, 1), style: const TextStyle(fontWeight: FontWeight.w700)),
+                ),
                 title: Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis),
                 subtitle: Text(p.role, maxLines: 2, overflow: TextOverflow.ellipsis),
                 trailing: locked ? const PremiumBadge(compact: true) : const Icon(Icons.chevron_right),

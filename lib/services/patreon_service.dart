@@ -113,7 +113,7 @@ class PatreonService extends ChangeNotifier with WidgetsBindingObserver {
             Uri.parse('$_apiBase/v1/patreon/oauth/start'),
             headers: {'Content-Type': 'application/json'},
             // « seerah_web » : le serveur renverra vers la page web au lieu du lien seerahtimeline://
-            body: jsonEncode({'installation_id': installationId, 'poll_secret': secret, if (kIsWeb) 'app': 'seerah_web'}),
+            body: jsonEncode({'installation_id': installationId, 'poll_secret': secret, if (kIsWeb || defaultTargetPlatform == TargetPlatform.windows) 'app': 'seerah_web'}),
           )
           .timeout(_timeout);
       if (response.statusCode != 200) throw Exception('Serveur (${response.statusCode})');

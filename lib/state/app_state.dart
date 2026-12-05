@@ -21,7 +21,7 @@ class AppState extends ChangeNotifier {
   Set<String> read = {};
   List<String> history = [];
   final Map<String, String> bookPositions = {};
-  ThemeMode themeMode = ThemeMode.system;
+  ThemeMode themeMode = ThemeMode.dark;
   double textScale = 1.0;
   String lang = 'fr';
   bool debugPremium = false; // uniquement en mode debug
@@ -68,7 +68,7 @@ class AppState extends ChangeNotifier {
     }
     debugPremium = kDebugMode && (_prefs.getBool('debug_premium_preview') ?? false);
     debugAdminPreview = kDebugMode && (_prefs.getBool('debug_admin_preview') ?? false);
-    themeMode = ThemeMode.values[(_prefs.getInt('theme') ?? 0).clamp(0, 2)];
+    themeMode = ThemeMode.values[(_prefs.getInt('theme') ?? 2).clamp(0, 2)];
     textScale = _prefs.getDouble('scale') ?? 1.0;
     patreon.addListener(notifyListeners);
     ready = true;
